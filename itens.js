@@ -106,5 +106,6 @@ const ITEMS = [
     {l:'Kit 2 tapetes de banheiro antiderrapantes', q:'kit tapete banheiro antiderrapante', p:28, ml:'https://www.mercadolivre.com.br/kit-2-tapete-de-banheiro-antiderrapante-super-suave-60x40cm-cor-cinza/p/MLB80251908', img:'790250-MLA117204688874_102026-E.webp'}]}
 ];
 const IMG = "https://http2.mlstatic.com/D_Q_NP_2X_";
-return {NOME, ZAP_VINI, ROOMS, ITEMS, IMG};
+const ENDERECO = {rua:'Rua Cardoso Pimentel, 9', cidade:'São Paulo, SP', cep:'02316-100'};
+return {NOME, ZAP_VINI, ROOMS, ITEMS, IMG, ENDERECO};
 })();
