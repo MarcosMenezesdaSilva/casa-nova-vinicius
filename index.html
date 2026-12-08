@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa nova do Vinicius</title>
+<meta name="claude:search" content="Lista de presentes de chá de casa nova com seis itens de cozinha que ainda faltam no apartamento. Cada item mostra faixa de preço, dicas e três sugestões com foto do produto, link direto do anúncio no Mercado Livre e busca na Amazon e Magalu, botões que avisam no grupo de WhatsApp quem vai dar ou dividir cada presente, selo de já tem dono com barra de progresso, ideias extras por cômodo e perguntas frequentes. Visual azul cobalto de azulejo com uma prateleira ilustrada, parecido com uma lista de casamento ou wishlist.">
+<meta name="description" content="Lista de presentes pra casa nova do Vinicius: escolha um item, avise no grupo e compre pelo link.">
+<meta property="og:title" content="Casa nova do Vinicius · lista de presentes">
+<meta property="og:description" content="O que ainda falta no apê novo. Escolha um item, avise no grupo e compre pelo link.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2340c9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, warm and casual: friends organizing a housewarming gift
+   IDEA the kitchen shelf that still has empty spots, cobalt like azulejo tiles
+   PICTURE a shelf drawn with the six missing things, each one a link to its card
+   COLOUR white ground, cobalt #2340c9 field, sunny yellow plank, tomato accent
+   TYPE Gabarito 800 + Instrument Sans
+   LAYOUT laptop: title row over a full-width 6-slot shelf, then 2-3 col cards; phone: 3x2 shelf, stacked cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1129);--ink:light-dark(#141838,#eef0ff);--muted:light-dark(#4b5172,#aab0d4);--card:light-dark(#f3f5ff,#171b3a);--edge:light-dark(#dde2f7,#2b3060);--cobalt:light-dark(#2340c9,#1b2f9c);--sun:#ffc93c;--tomato:#f0532f;--line:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(36px,6vw,64px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+h3{font-size:22px;font-weight:800}
+.hero{background:var(--cobalt);color:#fff}
+.hero-top{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between}
+.hero-top p{margin:14px 0 0;max-width:36em;font-size:17px;color:#e3e8ff}
+.btn{font:600 16px/1 "Instrument Sans",system-ui,sans-serif;border:0;border-radius:999px;padding:14px 22px;cursor:pointer;min-height:48px;display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.btn:focus-visible,.chip:focus-visible,.slot:focus-visible,.store:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn-sun{background:var(--sun);color:#1b1a10}
+.btn-sun:hover{background:#ffd866}
+.btn-sun:active{transform:translateY(1px)}
+.shelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));row-gap:34px;margin-top:clamp(24px,3vw,40px)}
+.slot{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#fff;border-bottom:14px solid var(--sun);box-shadow:0 6px 0 -2px #c89414;position:relative}
+.slot svg{width:min(100%,170px);aspect-ratio:1;display:block;transition:transform .25s ease}
+.slot:hover svg{transform:translateY(-8px) rotate(-2deg)}
+.slot span{position:absolute;bottom:-46px;font-size:14px;font-weight:600;white-space:nowrap;color:#dfe5ff}
+.slot[data-tag]::after{content:attr(data-tag);position:absolute;top:6px;right:6px;background:var(--tomato);color:#fff;font-size:13px;font-weight:600;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.slot.pres svg{opacity:.45}
+.progress{margin-top:64px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.segs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;width:min(100%,280px)}
+.segs i{height:10px;border-radius:5px;background:rgba(255,255,255,.22)}
+.segs i.on{background:var(--sun)}
+.progress b{font-weight:600}
+.progress span{font-size:14px;color:#c9d2ff}
+.list-head{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
+.list-head p{margin:8px 0 0;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 15px/1 "Instrument Sans",system-ui,sans-serif;border:1.5px solid var(--edge);background:var(--bg);color:var(--ink);border-radius:999px;padding:11px 16px;min-height:44px;cursor:pointer}
+.chip:hover{border-color:var(--cobalt)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:20px}
+.item{background:var(--card);border:1px solid var(--edge);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:16px;scroll-margin-top:20px}
+.item[hidden]{display:none}
+.item:target{outline:3px solid var(--sun)}
+.item-top{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:center}
+.ico{background:var(--cobalt);border-radius:16px;width:76px;height:76px;padding:6px}
+.ico svg{width:100%;height:100%;display:block}
+.sub{color:var(--muted);font-size:15px;margin-top:2px}
+.price{font-weight:600;margin-top:6px;white-space:nowrap}
+.price small{font-weight:400;color:var(--muted);font-size:13px}
+.tip{margin:0;color:var(--muted)}
+.picks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.picks li{background:var(--bg);border:1px solid var(--edge);border-radius:14px;padding:10px;display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:center}
+.ph{display:block;width:88px;height:88px;border-radius:10px;background:#fff;border:1px solid var(--edge);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .2s ease}
+.ph:hover img{transform:scale(1.06)}
+.ph.ph-ico{background:var(--cobalt);padding:8px}
+.ph.ph-ico svg{width:100%;height:100%;display:block}
+.pinfo{display:flex;flex-direction:column;gap:4px}
+.picks b{font-weight:600;font-size:15px;line-height:1.3}
+.pp{font-size:14px;color:var(--muted)}
+.pp strong{color:var(--ink);white-space:nowrap}
+.pinfo .stores{margin-top:4px}
+.stores{display:flex;gap:5px;flex-wrap:wrap}
+.store{font-size:13.5px;font-weight:600;text-decoration:none;border:1px solid var(--edge);border-radius:999px;padding:7px 10px;min-height:34px;display:inline-flex;align-items:center;gap:6px;background:var(--card);white-space:nowrap}
+.store:hover{border-color:var(--ink)}
+.store i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.claim-row{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn-claim{background:var(--tomato);color:#fff}
+.btn-claim:hover{background:#d9441f}
+.claimed{display:none;font-size:15px;color:var(--muted)}
+.item.dado .claimed{display:block}
+.item.dado .btn-claim{background:transparent;color:var(--ink);border:1.5px solid var(--edge)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--edge)}
+.btn-ghost:hover{border-color:var(--ink)}
+.badge{display:inline-block;margin-top:6px;background:var(--tomato);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px}
+.item.pres .picks,.item.pres .tip{opacity:.55}
+.taken{color:var(--muted);font-size:15px}
+.extras{background:var(--card);border-top:1px solid var(--edge)}
+.extras>.wrap>p{margin:8px 0 24px;color:var(--muted);max-width:44em}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:24px}
+.ex-grid h3{font-size:19px;margin-bottom:10px}
+.ex-grid .stores{gap:6px}
+.faq{margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.faq details{border-top:1.5px solid rgba(27,26,16,.25);padding:14px 0}
+.faq summary{font-weight:600;font-size:17px;cursor:pointer;min-height:28px}
+.faq p{margin:8px 0 0}
+.undo{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;padding:4px}
+.how{background:var(--sun);color:#1b1a10}
+.how h2{margin-bottom:24px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.steps h3{font-size:22px;margin-bottom:6px}
+.steps p{margin:0;max-width:30em}
+footer{color:var(--muted);font-size:14px}
+footer p{margin:0 0 6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.s{fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.g{fill:color-mix(in srgb,var(--line) 18%,transparent);stroke:var(--line);stroke-width:3;stroke-linejoin:round}
+.w{fill:#fff;stroke:var(--line);stroke-width:3}
+.t{fill:var(--tomato);stroke:var(--line);stroke-width:3}
+.y{fill:var(--sun);stroke:var(--line);stroke-width:3}
+.m{fill:#c9d0de;stroke:var(--line);stroke-width:3}
+.k{fill:#1c2140;stroke:var(--line);stroke-width:3}
+.tf{fill:var(--tomato)}
+.yf{fill:var(--sun)}
+.cf{fill:#6b3518}
+.wf{fill:#fff}
+@media(max-width:720px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:62px}.steps,.faq{grid-template-columns:1fr;gap:18px}.faq{gap:0}.slot span{font-size:13px}}
+@media(max-width:420px){.slot span{white-space:normal;text-align:center;line-height:1.2;bottom:-50px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slot svg,.toast,.ph img{transition:none}.ph:hover img{transform:none}.slot:hover svg{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tacas" viewBox="0 0 160 160">
+    <path class="tf" d="M38 72Q41 97 62 100Q83 97 86 72Z"/>
+    <path class="g" d="M36 34Q34 98 62 101Q90 98 88 34Z"/>
+    <path class="s" d="M62 101V142M44 146H80"/>
+    <path class="yf" d="M104 58H126Q126 96 115 98Q104 96 104 58Z"/>
+    <path class="g" d="M102 26H128Q129 98 115 100Q101 98 102 26Z"/>
+    <path class="s" d="M115 100V142M100 146H130"/>
+  </symbol>
+  <symbol id="i-panos" viewBox="0 0 160 160">
+    <path class="y" d="M70 30H128V136Q99 142 70 136Z"/>
+    <path class="w" d="M32 30H96V144Q64 150 32 144Z"/>
+    <path class="tf" d="M34 46H94V56H34ZM34 62H94V66H34ZM34 122H94V126H34ZM34 131H94V139Q64 144 34 139Z"/>
+    <path class="s" d="M14 30H146"/>
+    <circle class="y" cx="14" cy="30" r="7"/><circle class="y" cx="146" cy="30" r="7"/>
+  </symbol>
+  <symbol id="i-sal" viewBox="0 0 160 160">
+    <rect class="g" x="20" y="66" width="62" height="80" rx="12"/>
+    <path class="wf" d="M25 100H77V132Q77 141 68 141H34Q25 141 25 132Z"/>
+    <rect class="m" x="15" y="56" width="72" height="14" rx="5"/>
+    <circle class="m" cx="51" cy="48" r="6"/>
+    <rect class="t" x="96" y="94" width="48" height="52" rx="18"/>
+    <ellipse class="y" cx="120" cy="94" rx="27" ry="7"/>
+    <circle class="y" cx="120" cy="83" r="5"/>
+  </symbol>
+  <symbol id="i-travessas" viewBox="0 0 160 160">
+    <path class="m" d="M12 122H148L140 148H20Z"/>
+    <path class="yf" d="M30 100H130L127 115H33Z"/>
+    <path class="g" d="M24 84H136L129 118H31Z"/>
+    <path class="s" d="M24 90H13M136 90H147"/>
+    <path class="tf" d="M50 62H110Q106 78 80 78Q54 78 50 62Z"/>
+    <path class="g" d="M46 50H114Q112 81 80 81Q48 81 46 50Z"/>
+  </symbol>
+  <symbol id="i-cafe" viewBox="0 0 160 160">
+    <rect class="k" x="96" y="26" width="38" height="116" rx="8"/>
+    <rect class="k" x="24" y="20" width="110" height="30" rx="10"/>
+    <rect class="k" x="20" y="134" width="120" height="14" rx="5"/>
+    <path class="cf" d="M40 98H90L93 130H37Z"/>
+    <path class="g" d="M42 64H88L94 130H36Z"/>
+    <path class="s" d="M91 78Q106 80 101 114M65 50V57"/>
+    <circle class="tf" cx="115" cy="118" r="5"/>
+  </symbol>
+  <symbol id="i-escorredor" viewBox="0 0 160 160">
+    <rect class="w" x="32" y="54" width="11" height="82" rx="5"/>
+    <rect class="y" x="49" y="58" width="11" height="78" rx="5"/>
+    <rect class="w" x="66" y="62" width="11" height="74" rx="5"/>
+    <path class="t" d="M98 96H126V128Q126 134 120 134H104Q98 134 98 128Z"/>
+    <path class="s" d="M126 104Q138 106 134 120Q132 126 126 126"/>
+    <path class="s" d="M18 100H142M20 100V134M35 100V134M50 100V134M65 100V134M80 100V134M95 100V134M110 100V134M125 100V134M140 100V134"/>
+    <rect class="m" x="12" y="134" width="136" height="12" rx="4"/>
+  </symbol>
+</svg>
+
+<header class="hero band">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>Casa nova do Vinicius</h1>
+      </div>
+      <button class="btn btn-sun" id="share" type="button">Compartilhar a lista</button>
+    </div>
+    <nav class="shelf" id="shelf" aria-label="Itens da lista"></nav>
+    <div class="progress"><div class="segs" id="segs"></div><b id="progress-txt"></b><span>Toque num item pra ver sugestões e links das lojas.</span></div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <div class="list-head">
+      <div>
+        <h2>O que ainda falta</h2>
+        <p>Cada item tem três sugestões. A foto e o Mercado Livre abrem o anúncio; Amazon e Magalu abrem a busca pronta.</p>
+      </div>
+      <div class="chips" role="group" aria-label="Filtrar por preço">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">Todos</button>
+        <button class="chip" type="button" data-f="livres" aria-pressed="false">Ainda sem dono</button>
+        <button class="chip" type="button" data-f="ate100" aria-pressed="false">Até R$ 100</button>
+        <button class="chip" type="button" data-f="100a200" aria-pressed="false">R$ 100 a 200</button>
+        <button class="chip" type="button" data-f="mais200" aria-pressed="false">Acima de R$ 200</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<section class="extras band" id="ideias">
+  <div class="wrap">
+    <h2>Se tudo já tiver dono</h2>
+    <p>Esses não estão na lista dele: são ideias pra quem chegou depois, tiradas das listas de chá de casa nova mais comuns. Cada uma abre a busca no Mercado Livre.</p>
+    <div class="ex-grid" id="extras"></div>
+  </div>
+</section>
+
+<section class="how band">
+  <div class="wrap">
+    <h2>Como a gente se organiza</h2>
+    <div class="steps">
+      <div><h3>Escolha um item</h3><p>Veja as sugestões e a faixa de preço. Os itens com selo "já tem dono" já foram escolhidos.</p></div>
+      <div><h3>Avise no grupo</h3><p>"Vou dar esse" abre o WhatsApp com a mensagem pronta. "Quero dividir" chama alguém pra rachar o valor.</p></div>
+      <div><h3>Compre e entregue</h3><p>Compre pelo link que preferir e combine no grupo o endereço de entrega ou o dia de levar.</p></div>
+    </div>
+    <div class="faq">
+      <details><summary>E se duas pessoas escolherem o mesmo?</summary><p>Vale quem avisou primeiro no grupo. Quem organiza a lista marca o item aqui no site como "já tem dono".</p></details>
+      <details><summary>Dá pra dividir um presente?</summary><p>Dá sim. Use "Quero dividir" e combinem no grupo. Travessas e cafeteira são ótimos pra rachar.</p></details>
+      <details><summary>Preciso comprar nas lojas sugeridas?</summary><p>Não. As sugestões são um ponto de partida. Compre onde preferir, só mantenha o tipo de item.</p></details>
+      <details><summary>Pra onde mando o presente?</summary><p>Combine no grupo. O endereço do apê não fica no site.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Feito pela galera pro Vinicius e pra esposa dele.</p>
+    <p>Preços aproximados, pesquisados em dezembro de 2026. Confira o valor final na loja.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const NOME = 'Vinicius';
+// Quando alguém confirmar no grupo, marque aqui. Ex.: { cafe: 'Ana', tacas: true }
+const DONOS = {};
+const EXTRAS = [
+  ['Cozinha', ['Tábua de corte','Potes herméticos','Utensílios de silicone','Garrafa térmica','Chaleira','Jarra de vidro','Porta-temperos','Descanso de panela']],
+  ['Mesa', ['Jogo americano','Conjunto de xícaras','Porta-guardanapo','Toalha de mesa']],
+  ['Banheiro', ['Jogo de toalhas','Tapete de banheiro','Kit acessórios de banheiro']],
+  ['Casa', ['Manta para sofá','Porta-chaves','Vela aromática','Difusor de ambiente']],
+  ['Área de serviço', ['Cesto de roupa','Varal de chão','Kit vassoura e rodo']]
+];
+const ITEMS = [
+  {id:'tacas', icon:'i-tacas', name:'Jogo de taças', min:70, max:150,
+   tip:'Seis unidades é o padrão. Cristal sem chumbo é mais resistente e costuma ir na lava-louças.',
+   picks:[
+    {l:'Taças de cristal Bohemia Ardea 540 ml, 6 un.', q:'jogo 6 taças cristal bohemia vinho', p:114, ml:'https://www.mercadolivre.com.br/jogo-6-tacas-cristal-bohemia-agua-vinho-540ml-linha-ardea/p/MLB25450721', img:'760154-MLA99492506990_112025-E.webp'},
+    {l:'Taças de vidro Nadir Barone 490 ml, 6 un.', q:'jogo 6 taças vidro água vinho', p:75, ml:'https://www.mercadolivre.com.br/jogo-6-tacas-de-vidro-vinhoagua-490ml-nadir-figueiredo-barone/p/MLB23597116', img:'668259-MLA96125061659_102025-E.webp'},
+    {l:'Taças de espumante Bohemia Xtra 210 ml, 6 un.', q:'jogo 6 taças espumante cristal', p:126, ml:'https://www.mercadolivre.com.br/6-tacas-de-cristal-para-champagne-210ml-linha-xtra-bohemia/p/MLB26365271', img:'722595-MLA95935655175_102025-E.webp'}]},
+  {id:'panos', icon:'i-panos', name:'Panos de prato', min:25, max:60,
+   tip:'Kits de 5 a 10 peças rendem mais. Algodão seca melhor a louça; microfibra seca rápido no varal.',
+   picks:[
+    {l:'Kit 10 panos de prato de algodão', q:'kit pano de prato algodão', p:24, ml:'https://www.mercadolivre.com.br/kit-10-panos-de-prato-estampado-cozinha-branco-algodao-copa/p/MLB23942853', img:'890120-MLA120884810236_112026-E.webp'},
+    {l:'Kit 3 panos atoalhados Döhler', q:'kit pano de prato atoalhado dohler', p:36, ml:'https://www.mercadolivre.com.br/kit-3-panos-de-prato-atoalhado-atacado-dohler-felpudo-pia-cor-menu/p/MLB47408447', img:'893843-MLA119247958070_112026-E.webp'},
+    {l:'Kit 10 panos de microfibra 35x55', q:'kit pano de prato microfibra', p:39, ml:'https://www.mercadolivre.com.br/kit-10-toalha-de-prato-de-microfibra-35x55-toalha-de-copa/up/MLBU3332986630', img:'801120-MLB88562948410_072025-E--kit-10-toalha-de-prato-de-microfibra-35x55-toalha-de-copa.webp'}]},
+  {id:'sal', icon:'i-sal', name:'Saleiro e açucareiro', min:30, max:80,
+   tip:'Vidro com tampa de inox combina com qualquer cozinha. Um kit que já vem com os dois resolve de uma vez.',
+   picks:[
+    {l:'Kit saleiro e açucareiro de vidro com suporte', q:'kit saleiro açucareiro vidro', p:69, ml:'https://www.mercadolivre.com.br/kit-saleiro-e-acucareiro-de-vidro-com-tampa-colher-e-suporte/up/MLBU6055313944', img:'672426-MLB120636196994_112026-E--kit-saleiro-e-acucareiro-de-vidro-com-tampa-colher-e-suporte.webp'},
+    {l:'Açucareiro inox com tampa de vidro', q:'açucareiro vidro tampa inox', p:37, ml:'https://www.mercadolivre.com.br/acucareiro-com-colher-em-aco-inox-e-tampa-de-vidro-260ml/up/MLBU3435928038', img:'780347-MLB92479523646_092025-E--acucareiro-com-colher-em-aco-inox-e-tampa-de-vidro-260ml.webp'},
+    {l:'Saleiro de cerâmica com tampa de bambu', q:'saleiro porta sal cerâmica com tampa', p:30, ml:'https://www.mercadolivre.com.br/saleiro-de-ceramica-branco-300ml-com-tampa-articulada-de-bambu-e-colher-porta-sal-tempero-cozinha/p/MLB83583855', img:'638672-MLA122236789019_112026-E.webp'}]},
+  {id:'travessas', icon:'i-travessas', name:'Jogo de travessas', sub:'Alumínio e vidro', min:60, max:200,
+   tip:'Ele pediu dos dois materiais: vidro vai ao forno, ao micro-ondas e à mesa; alumínio é pra assados e bolos. Dá pra duas pessoas dividirem.',
+   picks:[
+    {l:'Conjunto Marinex 6 peças de vidro com tampa', q:'conjunto assadeiras marinex vidro com tampa', p:139, ml:'https://www.mercadolivre.com.br/conjunto-assadeiras-6-pecas-de-vidro-com-tampa-cinza-marinex/p/MLB28025230', img:'680923-MLA99452904082_112025-E.webp'},
+    {l:'Par de travessas Marinex retangulares', q:'conjunto travessas refratárias marinex', p:59, ml:'https://www.mercadolivre.com.br/conjunto-2-assadeiras-travessas-vidro-marinex-retangular/up/MLBU1419615172', img:'826369-MLB48285092921_112021-E--conjunto-2-assadeiras-travessas-vidro-marinex-retangular.webp'},
+    {l:'Assadeiras de alumínio Tramontina, 3 peças', q:'jogo assadeiras alumínio tramontina', p:157, ml:'https://www.mercadolivre.com.br/jogo-de-assadeiras-brasil-em-aluminio-com-revestimento-antiaderente-starflon-max-3-pecas-cor-grafite-tramontina/p/MLB27670124', img:'908696-MLA95835439355_102025-E.webp'}]},
+  {id:'cafe', icon:'i-cafe', name:'Cafeteira', min:90, max:280,
+   tip:'Confirme no grupo a voltagem do apê (110 ou 220 V) antes de comprar. Timer e corta-pingo valem a diferença.',
+   picks:[
+    {l:'Oster OCAF550 programável', q:'cafeteira oster ocaf550 programável', p:274, ml:'https://www.mercadolivre.com.br/cafeteira-programavel-oster-ocaf550-para-cafe-coado-com-display-digital-e-sabor-intenso/p/MLB59774653', img:'641269-MLA117754451259_092026-E.webp'},
+    {l:'Mondial Dolce Arome', q:'cafeteira mondial dolce arome', p:91, ml:'https://www.mercadolivre.com.br/cafeteira-eletrica-dolce-arome-mondial-550w-c-30-18x-fb/p/MLB18716121', img:'777003-MLA99397735744_112025-E.webp'},
+    {l:'Philco PCF40D com jarra inox', q:'cafeteira philco jarra inox', p:229, ml:'https://www.mercadolivre.com.br/cafeteira-philco-40-cafezinhos-16l-jarra-em-inox-pcf40d-preto/p/MLB49675361', img:'709341-MLA100072893419_122025-E.webp'}]},
+  {id:'escorredor', icon:'i-escorredor', name:'Escorredor de louça', min:70, max:200,
+   tip:'Pra um casal, 12 a 16 pratos dá conta. Vale perguntar se cabe na bancada ou se precisa ser de pendurar.',
+   picks:[
+    {l:'Brinox Suprema inox, 16 pratos', q:'escorredor brinox suprema 16 pratos', p:177, ml:'https://www.mercadolivre.com.br/escorredor-de-loucas-16-pratos-brinox-suprema-aco-inox-preto-preto/p/MLB22775198', img:'938541-MLA96423877007_102025-E.webp'},
+    {l:'Inox 2 andares com bandeja', q:'escorredor louça inox 2 andares bandeja', p:119, ml:'https://www.mercadolivre.com.br/escorredor-de-louca-2-andares-aco-inox-organizador-de-pia-com-dreno-bandeja-porta-copos-talheres/p/MLB80045577', img:'674078-MLA118422186731_092026-E.webp'},
+    {l:'Arthi Fantastik cromado', q:'escorredor louça arthi fantastik', p:78, ml:'https://www.mercadolivre.com.br/escorredor-de-louca-fantastik-cromado-arthi/p/MLB23619234', img:'851074-MLA93091489300_092025-E.webp'}]}
+];
+const IMG = 'https://http2.mlstatic.com/D_Q_NP_2X_';
+const STORES = [
+  {n:'Amazon', c:'#ff9900', u:q=>'https://www.amazon.com.br/s?k='+encodeURIComponent(q)},
+  {n:'Mercado Livre', c:'#ffe600', u:q=>'https://lista.mercadolivre.com.br/'+encodeURIComponent(q.replace(/ /g,'-'))},
+  {n:'Magalu', c:'#0086ff', u:q=>'https://www.magazineluiza.com.br/busca/'+encodeURIComponent(q).replace(/%20/g,'+')+'/'}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY = 'casa-nova-vinicius-dados';
+let dados = [];
+try { dados = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { dados = []; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(dados)); } catch (e) {} };
+const pageUrl = () => (window.top === window && /^https?:$/.test(location.protocol)) ? location.href.split('#')[0] : '';
+const wa = msg => 'https://wa.me/?text=' + encodeURIComponent(msg + (pageUrl() ? ` Lista: ${pageUrl()}` : ''));
+const waLink = it => wa(`Galera, eu fico com: ${it.name} pra casa nova do ${NOME}!`);
+const waDiv = it => wa(`Alguém topa dividir ${it.name.toLowerCase()} comigo? É pra casa nova do ${NOME}.`);
+const dono = id => DONOS[id];
+const ico = id => `<svg viewBox="0 0 160 160" aria-hidden="true"><use href="#${id}"/></svg>`;
+
+document.getElementById('shelf').innerHTML = ITEMS.map(it =>
+  `<a class="slot" href="#${it.id}" data-id="${it.id}">${ico(it.icon)}<span>${esc(it.name)}</span></a>`).join('');
+
+document.getElementById('grid').innerHTML = ITEMS.map(it => `
+  <article class="item${dono(it.id) ? ' pres' : ''}" id="${it.id}" data-min="${it.min}" data-max="${it.max}">
+    <div class="item-top">
+      <div class="ico">${ico(it.icon)}</div>
+      <div>
+        <h3>${esc(it.name)}</h3>
+        ${it.sub ? `<div class="sub">${esc(it.sub)}</div>` : ''}
+        <div class="price">R$ ${it.min} a ${it.max} <small>aprox.</small></div>
+        ${dono(it.id) ? `<span class="badge">Já tem dono${typeof dono(it.id) === 'string' ? ': ' + esc(dono(it.id)) : ''}</span>` : ''}
+      </div>
+    </div>
+    <p class="tip">${esc(it.tip)}</p>
+    <ul class="picks">${it.picks.map(pk => `
+      <li>
+        <a class="ph" href="${esc(pk.ml)}" target="_blank" rel="noopener" data-icon="${it.icon}"><img src="${esc(IMG + pk.img)}" alt="${esc(pk.l)}" loading="lazy" referrerpolicy="no-referrer"></a>
+        <div class="pinfo">
+          <b>${esc(pk.l)}</b>
+          <span class="pp">cerca de <strong>R$ ${pk.p}</strong> no Mercado Livre</span>
+          <span class="stores">${STORES.map(s =>
+            `<a class="store" href="${esc(s.n === 'Mercado Livre' ? pk.ml : s.u(pk.q))}" target="_blank" rel="noopener"><i style="background:${s.c}"></i>${s.n}</a>`).join('')}</span>
+        </div>
+      </li>`).join('')}
+    </ul>
+    <div class="claim-row">${dono(it.id) ? `
+      <span class="taken">Esse já foi escolhido. Dá uma olhada nos outros ou nas <a href="#ideias">ideias extras</a>.</span>` : `
+      <a class="btn btn-claim" href="${esc(waLink(it))}" target="_blank" rel="noopener" data-claim="${it.id}">Vou dar esse</a>
+      <a class="btn btn-ghost" href="${esc(waDiv(it))}" target="_blank" rel="noopener">Quero dividir</a>
+      <span class="claimed">Você avisou no grupo. <button class="undo" type="button" data-undo="${it.id}">Desfazer</button></span>`}
+    </div>
+  </article>`).join('');
+
+const semFoto = im => { const a = im.closest('.ph'); a.classList.add('ph-ico'); a.innerHTML = ico(a.dataset.icon); };
+document.querySelectorAll('.ph img').forEach(im => {
+  if (im.complete && im.naturalWidth === 0) semFoto(im);
+  else im.addEventListener('error', () => semFoto(im), {once:true});
+});
+
+document.getElementById('extras').innerHTML = EXTRAS.map(([room, list]) => `
+  <div><h3>${esc(room)}</h3><div class="stores">${list.map(n =>
+    `<a class="store" href="${esc(STORES[1].u(n))}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</div></div>`).join('');
+
+const total = ITEMS.length;
+const feitos = ITEMS.filter(it => dono(it.id)).length;
+document.getElementById('segs').innerHTML = ITEMS.map((_, i) => `<i class="${i < feitos ? 'on' : ''}"></i>`).join('');
+document.getElementById('progress-txt').textContent =
+  feitos === 0 ? 'Nenhum item tem dono ainda. Escolha o seu!' :
+  feitos === total ? 'Tudo já tem dono! Veja as ideias extras.' :
+  `${feitos} de ${total} já têm dono. ${total - feitos === 1 ? 'Falta 1.' : `Faltam ${total - feitos}.`}`;
+
+const paint = () => {
+  ITEMS.forEach(it => {
+    const on = dados.includes(it.id) && !dono(it.id);
+    document.getElementById(it.id).classList.toggle('dado', on);
+    const slot = document.querySelector(`.slot[data-id="${it.id}"]`);
+    slot.classList.toggle('pres', !!dono(it.id));
+    const tag = dono(it.id) ? 'já tem dono' : on ? 'você vai dar' : '';
+    if (tag) slot.dataset.tag = tag; else delete slot.dataset.tag;
+  });
+};
+paint();
+
+const toastEl = document.getElementById('toast');
+let toastT;
+const toast = msg => { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2400); };
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-claim]');
+  if (c) {
+    const it = ITEMS.find(x => x.id === c.dataset.claim);
+    if (!dados.includes(it.id)) dados.push(it.id);
+    save(); paint();
+    return;
+  }
+  const u = e.target.closest('[data-undo]');
+  if (u) { dados = dados.filter(x => x !== u.dataset.undo); save(); paint(); return; }
+  const f = e.target.closest('[data-f]');
+  if (f) {
+    document.querySelectorAll('[data-f]').forEach(b => b.setAttribute('aria-pressed', b === f ? 'true' : 'false'));
+    const k = f.dataset.f;
+    document.querySelectorAll('.item').forEach(el => {
+      const mn = +el.dataset.min, mx = +el.dataset.max;
+      const ok = k === 'all' || (k === 'livres' && !el.classList.contains('pres')) ||(k === 'ate100' && mn <= 100) || (k === '100a200' && mn <= 200 && mx >= 100) || (k === 'mais200' && mx > 200);
+      el.hidden = !ok;
+    });
+  }
+});
+
+document.getElementById('share').addEventListener('click', async () => {
+  const url = pageUrl() || location.href.split('#')[0];
+  const data = {title:`Casa nova do ${NOME}`, text:`Lista de presentes pra casa nova do ${NOME}. Escolhe um item e avisa no grupo!`, url};
+  if (navigator.share) { try { await navigator.share(data); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); toast('Link copiado. É só colar no grupo.'); }
+  catch (e) { toast('Copie o link na barra de endereço do navegador.'); }
+});
+}
+</script>
+</body>
+</html>
