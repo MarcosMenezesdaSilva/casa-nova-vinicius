@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Casa nova do Vinicius</title>
-<meta name="claude:search" content="Lista de presentes de chá de casa nova com seis itens de cozinha que ainda faltam no apartamento. Cada item mostra faixa de preço, dicas e três sugestões com foto do produto, link direto do anúncio no Mercado Livre e busca na Amazon e Magalu, botões que avisam no grupo de WhatsApp quem vai dar ou dividir cada presente, selo de já tem dono com barra de progresso, ideias extras por cômodo e perguntas frequentes. Visual azul cobalto de azulejo com uma prateleira ilustrada, parecido com uma lista de casamento ou wishlist.">
+<meta name="claude:search" content="Lista de presentes de chá de casa nova com os itens de cozinha e banheiro que ainda faltam no apartamento, incluindo armário de banheiro e lava-louças. Cada item mostra faixa de preço, dicas e três sugestões com foto do produto, link direto do anúncio no Mercado Livre e busca na Amazon e Magalu, botões que avisam no grupo de WhatsApp quem vai dar ou dividir cada presente, selo de já tem dono com barra de progresso, ideias extras por cômodo e perguntas frequentes. Visual azul cobalto de azulejo com uma prateleira ilustrada, parecido com uma lista de casamento ou wishlist.">
 <meta name="description" content="Lista de presentes pra casa nova do Vinicius: escolha um item, avise no grupo e compre pelo link.">
 <meta property="og:title" content="Casa nova do Vinicius · lista de presentes">
 <meta property="og:description" content="O que ainda falta no apê novo. Escolha um item, avise no grupo e compre pelo link.">
@@ -41,7 +41,7 @@ h3{font-size:22px;font-weight:800}
 .btn-sun{background:var(--sun);color:#1b1a10}
 .btn-sun:hover{background:#ffd866}
 .btn-sun:active{transform:translateY(1px)}
-.shelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));row-gap:34px;margin-top:clamp(24px,3vw,40px)}
+.shelf{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));row-gap:34px;margin-top:clamp(24px,3vw,40px)}
 .slot{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#fff;border-bottom:14px solid var(--sun);box-shadow:0 6px 0 -2px #c89414;position:relative}
 .slot svg{width:min(100%,170px);aspect-ratio:1;display:block;transition:transform .25s ease}
 .slot:hover svg{transform:translateY(-8px) rotate(-2deg)}
@@ -49,7 +49,7 @@ h3{font-size:22px;font-weight:800}
 .slot[data-tag]::after{content:attr(data-tag);position:absolute;top:6px;right:6px;background:var(--tomato);color:#fff;font-size:13px;font-weight:600;padding:3px 8px;border-radius:999px;white-space:nowrap}
 .slot.pres svg{opacity:.45}
 .progress{margin-top:64px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
-.segs{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;width:min(100%,280px)}
+.segs{display:grid;grid-template-columns:repeat(var(--n,6),1fr);gap:4px;width:min(100%,280px)}
 .segs i{height:10px;border-radius:5px;background:rgba(255,255,255,.22)}
 .segs i.on{background:var(--sun)}
 .progress b{font-weight:600}
@@ -128,7 +128,8 @@ footer p{margin:0 0 6px}
 .yf{fill:var(--sun)}
 .cf{fill:#6b3518}
 .wf{fill:#fff}
-@media(max-width:720px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:62px}.steps,.faq{grid-template-columns:1fr;gap:18px}.faq{gap:0}.slot span{font-size:13px}}
+@media(max-width:1000px){.shelf{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:70px}.slot span{white-space:normal;text-align:center;line-height:1.2;bottom:-50px}}
+@media(max-width:720px){.steps,.faq{grid-template-columns:1fr;gap:18px}.faq{gap:0}.slot span{font-size:13px}}
 @media(max-width:420px){.slot span{white-space:normal;text-align:center;line-height:1.2;bottom:-50px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slot svg,.toast,.ph img{transition:none}.ph:hover img{transform:none}.slot:hover svg{transform:none}}
 </style>
@@ -176,6 +177,27 @@ footer p{margin:0 0 6px}
     <path class="s" d="M91 78Q106 80 101 114M65 50V57"/>
     <circle class="tf" cx="115" cy="118" r="5"/>
   </symbol>
+  <symbol id="i-armario" viewBox="0 0 160 160">
+    <rect class="y" x="16" y="40" width="128" height="106" rx="6"/>
+    <rect class="g" x="24" y="48" width="64" height="90" rx="3"/>
+    <path class="s" d="M36 66L54 56M36 84L72 64"/>
+    <circle class="m" cx="82" cy="94" r="3.5"/>
+    <rect class="k" x="96" y="48" width="40" height="90" rx="3"/>
+    <path class="s" d="M96 94H136"/>
+    <rect class="t" x="103" y="68" width="11" height="24" rx="3"/>
+    <rect class="w" x="119" y="74" width="10" height="18" rx="3"/>
+    <rect class="w" x="104" y="112" width="26" height="24" rx="4"/>
+    <path class="tf" d="M104 120H130V126H104Z"/>
+  </symbol>
+  <symbol id="i-lava" viewBox="0 0 160 160">
+    <circle class="g" cx="118" cy="20" r="9"/><circle class="g" cx="136" cy="34" r="6"/><circle class="g" cx="104" cy="8" r="5"/>
+    <rect class="w" x="24" y="34" width="112" height="114" rx="8"/>
+    <path class="k" d="M24 58V42Q24 34 32 34H128Q136 34 136 42V58Z"/>
+    <circle class="yf" cx="108" cy="46" r="4"/><circle class="tf" cx="122" cy="46" r="4"/>
+    <rect class="m" x="40" y="44" width="40" height="6" rx="3"/>
+    <rect class="m" x="44" y="70" width="72" height="8" rx="4"/>
+    <path class="s" d="M36 92H124M36 136H124"/>
+  </symbol>
   <symbol id="i-escorredor" viewBox="0 0 160 160">
     <rect class="w" x="32" y="54" width="11" height="82" rx="5"/>
     <rect class="y" x="49" y="58" width="11" height="78" rx="5"/>
@@ -205,7 +227,7 @@ footer p{margin:0 0 6px}
     <div class="list-head">
       <div>
         <h2>O que ainda falta</h2>
-        <p>Cada item tem três sugestões. A foto e o Mercado Livre abrem o anúncio; Amazon e Magalu abrem a busca pronta.</p>
+        <p>Sugestões com foto. A foto e a primeira loja abrem o anúncio; as outras lojas abrem a busca pronta.</p>
       </div>
       <div class="chips" role="group" aria-label="Filtrar por preço">
         <button class="chip" type="button" data-f="all" aria-pressed="true">Todos</button>
@@ -232,12 +254,12 @@ footer p{margin:0 0 6px}
     <h2>Como a gente se organiza</h2>
     <div class="steps">
       <div><h3>Escolha um item</h3><p>Veja as sugestões e a faixa de preço. Os itens com selo "já tem dono" já foram escolhidos.</p></div>
-      <div><h3>Avise no grupo</h3><p>"Vou dar esse" abre o WhatsApp com a mensagem pronta. "Quero dividir" chama alguém pra rachar o valor.</p></div>
+      <div><h3>Avise o Vini</h3><p>"Vou dar esse" abre o WhatsApp já na conversa com o Vini, com a mensagem pronta. "Quero dividir" chama alguém do grupo pra rachar o valor.</p></div>
       <div><h3>Compre e entregue</h3><p>Compre pelo link que preferir e combine no grupo o endereço de entrega ou o dia de levar.</p></div>
     </div>
     <div class="faq">
-      <details><summary>E se duas pessoas escolherem o mesmo?</summary><p>Vale quem avisou primeiro no grupo. Quem organiza a lista marca o item aqui no site como "já tem dono".</p></details>
-      <details><summary>Dá pra dividir um presente?</summary><p>Dá sim. Use "Quero dividir" e combinem no grupo. Travessas e cafeteira são ótimos pra rachar.</p></details>
+      <details><summary>E se duas pessoas escolherem o mesmo?</summary><p>Vale quem avisou primeiro. Os avisos chegam pro Vini e o item é marcado aqui no site como "já tem dono".</p></details>
+      <details><summary>Dá pra dividir um presente?</summary><p>Dá sim. Use "Quero dividir" e combinem no grupo. Lava-louças, cafeteira e travessas são ótimos pra rachar.</p></details>
       <details><summary>Preciso comprar nas lojas sugeridas?</summary><p>Não. As sugestões são um ponto de partida. Compre onde preferir, só mantenha o tipo de item.</p></details>
       <details><summary>Pra onde mando o presente?</summary><p>Combine no grupo. O endereço do apê não fica no site.</p></details>
     </div>
@@ -301,8 +323,20 @@ const ITEMS = [
    picks:[
     {l:'Brinox Suprema inox, 16 pratos', q:'escorredor brinox suprema 16 pratos', p:177, ml:'https://www.mercadolivre.com.br/escorredor-de-loucas-16-pratos-brinox-suprema-aco-inox-preto-preto/p/MLB22775198', img:'938541-MLA96423877007_102025-E.webp'},
     {l:'Inox 2 andares com bandeja', q:'escorredor louça inox 2 andares bandeja', p:119, ml:'https://www.mercadolivre.com.br/escorredor-de-louca-2-andares-aco-inox-organizador-de-pia-com-dreno-bandeja-porta-copos-talheres/p/MLB80045577', img:'674078-MLA118422186731_092026-E.webp'},
-    {l:'Arthi Fantastik cromado', q:'escorredor louça arthi fantastik', p:78, ml:'https://www.mercadolivre.com.br/escorredor-de-louca-fantastik-cromado-arthi/p/MLB23619234', img:'851074-MLA93091489300_092025-E.webp'}]}
+    {l:'Arthi Fantastik cromado', q:'escorredor louça arthi fantastik', p:78, ml:'https://www.mercadolivre.com.br/escorredor-de-louca-fantastik-cromado-arthi/p/MLB23619234', img:'851074-MLA93091489300_092025-E.webp'}]},
+  {id:'armario', icon:'i-armario', name:'Armário de banheiro', sub:'O modelo que a esposa dele escolheu', min:205, max:205,
+   tip:'Espelheira suspensa com porta de espelho e nicho aberto, 60 × 54 × 13 cm, na cor off com cinamomo. Vai pendurada na parede, em cima da pia.',
+   picks:[
+    {l:'Espelheira Aqua com porta espelho e nicho, Casa Uau', q:'espelheira armário banheiro aqua casa uau', p:205, loja:'MadeiraMadeira', ml:'https://www.madeiramadeira.com.br/espelheira-armario-suspenso-para-banheiro-com-porta-espelho-e-nicho-aqua-casa-uau-off-cinamomo-180411006.html?seller=12959', src:'https://product-hub-prd.madeiramadeira.com.br/180411006/images/c591d832-a417-474c-b505-a0ba2bd98a43anheiro20Spa20Aconchegante.png'}]},
+  {id:'lava', icon:'i-lava', name:'Lava-louças', sub:'Ideia da galera, boa pra vaquinha', min:1600, max:3000,
+   tip:'Não estava na lista dele, então vale combinar antes. Confira se cabe na bancada ou no gabinete, a voltagem do apê e se tem ponto de água perto da pia. Pra um casal, 8 serviços dá conta.',
+   picks:[
+    {l:'Brastemp 8 serviços inox BLF08BS', q:'lava louças brastemp 8 serviços', p:1672, ml:'https://www.mercadolivre.com.br/lava-loucas-brastemp-8-servicos-inox-blf08bs/p/MLB19628776', img:'820519-MLA99529786356_122025-E.webp'},
+    {l:'Midea 8 serviços DWA08S2 (220 V)', q:'lava louças midea 8 serviços', p:1997, ml:'https://www.mercadolivre.com.br/lava-loucas-midea-8-servicos-cinza-dwa08s2-220-volts/p/MLB19820244', img:'972989-MLA99969943689_112025-E.webp'},
+    {l:'Brastemp 14 serviços com Smart Sensor', q:'lava louças brastemp 14 serviços smart sensor', p:2939, ml:'https://www.mercadolivre.com.br/lava-loucas-brastemp-14-servicos-branca-com-smart-sensor-blf60ab/p/MLB48358804', img:'763986-MLA99502281026_112025-E.webp'}]}
 ];
+const ZAP_VINI = '5511954521168';
+const brl = n => 'R$ ' + n.toLocaleString('pt-BR');
 const IMG = 'https://http2.mlstatic.com/D_Q_NP_2X_';
 const STORES = [
   {n:'Amazon', c:'#ff9900', u:q=>'https://www.amazon.com.br/s?k='+encodeURIComponent(q)},
@@ -315,12 +349,13 @@ let dados = [];
 try { dados = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { dados = []; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(dados)); } catch (e) {} };
 const pageUrl = () => (window.top === window && /^https?:$/.test(location.protocol)) ? location.href.split('#')[0] : '';
-const wa = msg => 'https://wa.me/?text=' + encodeURIComponent(msg + (pageUrl() ? ` Lista: ${pageUrl()}` : ''));
-const waLink = it => wa(`Galera, eu fico com: ${it.name} pra casa nova do ${NOME}!`);
+const wa = (msg, num = '') => `https://wa.me/${num}?text=` + encodeURIComponent(msg + (pageUrl() ? ` Lista: ${pageUrl()}` : ''));
+const waLink = it => wa(`Oi Vini! Vou te dar: ${it.name}, pra casa nova. Pode marcar como já tem dono!`, ZAP_VINI);
 const waDiv = it => wa(`Alguém topa dividir ${it.name.toLowerCase()} comigo? É pra casa nova do ${NOME}.`);
 const dono = id => DONOS[id];
 const ico = id => `<svg viewBox="0 0 160 160" aria-hidden="true"><use href="#${id}"/></svg>`;
 
+document.documentElement.style.setProperty('--n', ITEMS.length);
 document.getElementById('shelf').innerHTML = ITEMS.map(it =>
   `<a class="slot" href="#${it.id}" data-id="${it.id}">${ico(it.icon)}<span>${esc(it.name)}</span></a>`).join('');
 
@@ -331,19 +366,19 @@ document.getElementById('grid').innerHTML = ITEMS.map(it => `
       <div>
         <h3>${esc(it.name)}</h3>
         ${it.sub ? `<div class="sub">${esc(it.sub)}</div>` : ''}
-        <div class="price">R$ ${it.min} a ${it.max} <small>aprox.</small></div>
+        <div class="price">${it.min === it.max ? brl(it.min) : `${brl(it.min)} a ${it.max.toLocaleString('pt-BR')}`} <small>aprox.</small></div>
         ${dono(it.id) ? `<span class="badge">Já tem dono${typeof dono(it.id) === 'string' ? ': ' + esc(dono(it.id)) : ''}</span>` : ''}
       </div>
     </div>
     <p class="tip">${esc(it.tip)}</p>
     <ul class="picks">${it.picks.map(pk => `
       <li>
-        <a class="ph" href="${esc(pk.ml)}" target="_blank" rel="noopener" data-icon="${it.icon}"><img src="${esc(IMG + pk.img)}" alt="${esc(pk.l)}" loading="lazy" referrerpolicy="no-referrer"></a>
+        <a class="ph" href="${esc(pk.ml)}" target="_blank" rel="noopener" data-icon="${it.icon}"><img src="${esc(pk.src || IMG + pk.img)}" alt="${esc(pk.l)}" loading="lazy" referrerpolicy="no-referrer"></a>
         <div class="pinfo">
           <b>${esc(pk.l)}</b>
-          <span class="pp">cerca de <strong>R$ ${pk.p}</strong> no Mercado Livre</span>
-          <span class="stores">${STORES.map(s =>
-            `<a class="store" href="${esc(s.n === 'Mercado Livre' ? pk.ml : s.u(pk.q))}" target="_blank" rel="noopener"><i style="background:${s.c}"></i>${s.n}</a>`).join('')}</span>
+          <span class="pp">cerca de <strong>${brl(pk.p)}</strong> ${pk.loja ? 'na ' + esc(pk.loja) : 'no Mercado Livre'}</span>
+          <span class="stores">${pk.loja ? `<a class="store" href="${esc(pk.ml)}" target="_blank" rel="noopener"><i style="background:#ff7a00"></i>${esc(pk.loja)}</a>` : ''}${STORES.map(s =>
+            `<a class="store" href="${esc(s.n === 'Mercado Livre' && !pk.loja ? pk.ml : s.u(pk.q))}" target="_blank" rel="noopener"><i style="background:${s.c}"></i>${s.n}</a>`).join('')}</span>
         </div>
       </li>`).join('')}
     </ul>
