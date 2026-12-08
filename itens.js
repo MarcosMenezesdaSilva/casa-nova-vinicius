@@ -71,6 +71,11 @@ const ITEMS = [
     {l:'Xiaomi Vacuum E10, aspira e passa pano', q:'robô aspirador xiaomi vacuum e10', p:1073, ml:'https://www.mercadolivre.com.br/xiaomi-vacuum-e10-b112-robo-aspirador-de-po-inteligente-branco-e-preto/p/MLB24237954', img:'769155-MLA100013097399_122025-E.webp'},
     {l:'Electrolux ERB80 com mapeamento e base autolimpante', q:'robô aspirador electrolux erb80 base autolimpante', p:1999, ml:'https://www.mercadolivre.com.br/robo-aspirador-electrolux-4-em-1-wi-fi-experience-ate-1h40-mapeamento-e-base-autolimpante-erb80/p/MLB56560210', img:'854453-MLA110600692480_052026-E.webp'},
     {l:'WAP Robot W4000 com estação autolimpante e mop giratório', q:'robô aspirador wap w4000', p:2349, ml:'https://www.mercadolivre.com.br/robo-aspirador-de-po-wap-robot-w4000-estacao-autolimpante-mapeamento-lds-360-passa-pano-com-mop-giratorio/p/MLB42518869', img:'990287-MLA99936567695_112025-E.webp'}]},
+  {id:'alexa', room:'sala', icon:'i-alexa', name:'Alexa com lâmpadas inteligentes', idea:true, sub:'Echo Show 5 e 2 lâmpadas pra acender a casa pela voz', min:749, max:749,
+   tip:'As lâmpadas são Wi-Fi e conectam direto na Alexa: dá pra acender, apagar e mudar a cor pela voz ou pelo app.',
+   picks:[
+    {l:'Echo Show 5 (geração mais recente), com tela', q:'echo show 5', p:0, loja:'Amazon', ml:'https://www.amazon.com.br/s?k=echo+show+5', img:'944682-MLB111701372277_052026-E--amazon-echo-show-5-3a-geracao-com-alexa-original.webp'},
+    {l:'2 lâmpadas smart Intelbras EWS 410, 16 milhões de cores', q:'lâmpada smart intelbras ews 410', p:0, loja:'Amazon', ml:'https://www.amazon.com.br/s?k=intelbras+ews+410', img:'923586-MLA99504165032_112025-E.webp'}]},
   {id:'cama', room:'quartos', icon:'i-cama', name:'Jogo de cama', idea:true, min:30, max:500,
    tip:'Confirme o tamanho da cama (casal ou queen) antes. Lençol avulso é barato; jogo completo com fronhas é o presente mais caprichado.',
    picks:[

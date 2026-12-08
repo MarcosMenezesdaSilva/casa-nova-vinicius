@@ -261,9 +261,9 @@ footer p{margin:0 0 6px}
 <dialog class="dlg" id="escolha" aria-labelledby="escolha-corpo"><div class="dlg-in" id="escolha-corpo"></div></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="icones.js?v=20261208b"></script>
-<script src="config.js?v=20261208b"></script>
-<script src="itens.js?v=20261208b"></script>
+<script src="icones.js?v=20261208c"></script>
+<script src="config.js?v=20261208c"></script>
+<script src="itens.js?v=20261208c"></script>
 <script>
 {
 const {NOME, ZAP_VINI, ROOMS, IMG} = window.CASA;
@@ -345,7 +345,7 @@ const card = it => `
         ${pk.src || pk.img ? `<a class="ph" href="${esc(pk.ml)}" target="_blank" rel="noopener" data-icon="${it.icon}"><img src="${esc(pk.src || IMG + pk.img)}" alt="${esc(pk.l)}" loading="lazy" referrerpolicy="no-referrer"></a>` : `<a class="ph ph-ico" href="${esc(pk.ml)}" target="_blank" rel="noopener" aria-label="${esc(pk.l)}">${ico(it.icon)}</a>`}
         <div class="pinfo">
           <b>${esc(pk.l)}</b>
-          <span class="pp">cerca de <strong>${brl(pk.p)}</strong> ${pk.loja ? 'na ' + esc(pk.loja) : 'no Mercado Livre'}</span>
+          <span class="pp">${pk.p ? `cerca de <strong>${brl(pk.p)}</strong> ` : ''}${pk.loja ? 'na ' + esc(pk.loja) : 'no Mercado Livre'}</span>
           <span class="stores">${pk.loja ? `<a class="store" href="${esc(pk.ml)}" target="_blank" rel="noopener"><i style="background:#ff7a00"></i>${esc(pk.loja)}</a>` : ''}${STORES.filter(s => s.n !== pk.loja).map(s =>
             `<a class="store" href="${esc(s.n === 'Mercado Livre' && !pk.loja ? pk.ml : s.u(pk.q))}" target="_blank" rel="noopener"><i style="background:${s.c}"></i>${s.n}</a>`).join('')}</span>
         </div>
