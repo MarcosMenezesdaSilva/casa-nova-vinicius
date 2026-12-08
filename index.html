@@ -70,12 +70,22 @@ h3{font-size:22px;font-weight:800}
 .chip{font:600 15px/1 "Instrument Sans",system-ui,sans-serif;border:1.5px solid var(--edge);background:var(--bg);color:var(--ink);border-radius:999px;padding:11px 16px;min-height:44px;cursor:pointer}
 .chip:hover{border-color:var(--cobalt)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.sec{padding-top:40px;scroll-margin-top:12px}
-.sec[hidden]{display:none}
-.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 24px;padding-bottom:16px;margin-bottom:20px;border-bottom:3px solid var(--ink)}
-.sec-head h2{display:flex;align-items:center;gap:14px}
-.sec-head h2 .ico{width:56px;height:56px;border-radius:12px;padding:4px}
-.sec-meta{margin:8px 0 0;color:var(--muted)}
+.sec{padding-top:28px;scroll-margin-top:12px}
+.sec[hidden],.grid[hidden]{display:none}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;padding-bottom:16px;border-bottom:3px solid var(--ink)}
+.sec.open .sec-head{margin-bottom:20px}
+.sec-head h2{flex:1 1 420px}
+.sec-tog{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:14px;cursor:pointer;border-radius:12px}
+.sec-tog:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+.sec-tog .ico{width:56px;height:56px;border-radius:12px;padding:4px}
+.sec-tt{display:flex;flex-direction:column;flex:1}
+.sec-meta{display:block;margin-top:8px;color:var(--muted);font:400 16px/1.4 "Instrument Sans",system-ui,sans-serif;letter-spacing:0}
+.chev{flex:none;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--edge);border-radius:999px;padding:10px 14px 10px 16px;min-height:44px;font:600 15px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:0;transition:border-color .2s ease}
+.sec-tog:hover .chev{border-color:var(--ink)}
+.chev svg{width:18px;height:18px;transition:transform .2s ease}
+.chev .t-close,.sec.open .chev .t-open{display:none}
+.sec.open .chev .t-close{display:inline}
+.sec.open .chev svg{transform:rotate(180deg)}
 .sec-meta strong{color:var(--ink);white-space:nowrap}
 .sec-actions{display:flex;flex-wrap:wrap;gap:10px}
 .sec.pres .sec-actions{display:none}
@@ -149,9 +159,9 @@ footer p{margin:0 0 6px}
 .yf{fill:var(--sun)}
 .cf{fill:#6b3518}
 .wf{fill:#fff}
-@media(max-width:720px){.plan{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"cozinha cozinha" "sala quartos" "banheiro banheiro"}.room{min-height:150px;padding:14px}.steps,.faq{grid-template-columns:1fr;gap:18px}.faq{gap:0}.sec-head h2 .ico{width:46px;height:46px}}
+@media(max-width:720px){.plan{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"cozinha cozinha" "sala quartos" "banheiro banheiro"}.room{min-height:150px;padding:14px}.steps,.faq{grid-template-columns:1fr;gap:18px}.faq{gap:0}.sec-tog .ico{width:46px;height:46px}}
 @media(max-width:420px){.room-meta{white-space:normal}.room-icons svg{width:44px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.room,.toast,.ph img{transition:none}.ph:hover img{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.room,.toast,.ph img,.chev,.chev svg{transition:none}.ph:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -513,17 +523,18 @@ document.getElementById('secs').innerHTML = ROOMS.map(r => {
   const l = itemsOf(r), [a, b] = total(l);
   return `<section class="sec${DONOS[r.id] ? ' pres' : ''}" id="sec-${r.id}">
     <div class="sec-head">
-      <div>
-        <h2><span class="ico">${ico(r.icon)}</span>${esc(r.name)}</h2>
-        <p class="sec-meta">${l.length} ${l.length === 1 ? 'item' : 'itens'} · <strong>${faixa(a, b)}</strong> no total, aprox.</p>
-      </div>
+      <h2><button class="sec-tog" type="button" aria-expanded="false" aria-controls="grid-${r.id}" data-tog="${r.id}">
+        <span class="ico">${ico(r.icon)}</span>
+        <span class="sec-tt">${esc(r.name)}<span class="sec-meta">${l.length} ${l.length === 1 ? 'item' : 'itens'} · <strong>${faixa(a, b)}</strong> no total, aprox.</span></span>
+        <span class="chev"><span class="t-open">Ver itens</span><span class="t-close">Fechar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button></h2>
       <div class="sec-actions">
         <a class="btn btn-claim" href="${esc(waRoom(r))}" target="_blank" rel="noopener" data-room-claim="${r.id}">Eu fico com ${esc(comodo(r))}</a>
         <a class="btn btn-ghost" href="${esc(waRoomDiv(r))}" target="_blank" rel="noopener">Quero dividir ${esc(comodo(r))}</a>
       </div>
       <p class="sec-taken">${esc(r.name)} já tem dono${typeof DONOS[r.id] === 'string' ? ': ' + esc(DONOS[r.id]) : ''}.</p>
     </div>
-    <div class="grid">${l.map(card).join('')}</div>
+    <div class="grid" id="grid-${r.id}" hidden>${l.map(card).join('')}</div>
   </section>`;
 }).join('');
 
@@ -559,11 +570,34 @@ const paint = () => {
 };
 paint();
 
+const setOpen = (id, on) => {
+  const s = document.getElementById('sec-' + id);
+  if (!s) return;
+  s.classList.toggle('open', on);
+  s.querySelector('.sec-tog').setAttribute('aria-expanded', on ? 'true' : 'false');
+  s.querySelector('.grid').hidden = !on;
+};
+const abrirHash = () => {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id) return;
+  const it = ITEMS.find(i => i.id === id);
+  const room = it ? it.room : id.replace(/^sec-/, '');
+  if (!roomOf(room)) return;
+  setOpen(room, true);
+  document.getElementById(id)?.scrollIntoView();
+};
+abrirHash();
+window.addEventListener('hashchange', abrirHash);
+
 const toastEl = document.getElementById('toast');
 let toastT;
 const toast = msg => { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2400); };
 
 document.addEventListener('click', e => {
+  const tg = e.target.closest('[data-tog]');
+  if (tg) { setOpen(tg.dataset.tog, tg.getAttribute('aria-expanded') !== 'true'); return; }
+  const rm = e.target.closest('.room[data-room]');
+  if (rm) { setOpen(rm.dataset.room, true); return; }
   const c = e.target.closest('[data-claim]');
   if (c) { if (!dados.includes(c.dataset.claim)) dados.push(c.dataset.claim); save(); paint(); return; }
   const rc = e.target.closest('[data-room-claim]');
@@ -578,7 +612,11 @@ document.addEventListener('click', e => {
       const mn = +el.dataset.min, mx = +el.dataset.max;
       el.hidden = !(k === 'all' || (k === 'livres' && !el.classList.contains('pres')) || (k === 'ate100' && mn <= 100) || (k === '100a200' && mn <= 200 && mx >= 100) || (k === 'mais200' && mx > 200));
     });
-    document.querySelectorAll('.sec').forEach(s => { s.hidden = !s.querySelector('.item:not([hidden])'); });
+    ROOMS.forEach(r => {
+      const s = document.getElementById('sec-' + r.id), tem = !!s.querySelector('.item:not([hidden])');
+      s.hidden = !tem;
+      if (k !== 'all') setOpen(r.id, tem);
+    });
   }
 });
 
