@@ -61,10 +61,16 @@ h3{font-size:22px;font-weight:800}
 .segs{display:grid;grid-template-columns:repeat(var(--n,6),1fr);gap:3px}
 .segs i{height:8px;border-radius:4px;background:rgba(255,255,255,.22)}
 .segs i.on{background:var(--sun)}
-.progress{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
-.progress .segs{width:min(100%,300px)}
-.progress b{font-weight:600}
-.progress span{font-size:14px;color:#c9d2ff}
+.meter{margin-top:28px}
+.meter-track{position:relative;height:38px;padding:6px;border-radius:12px;background:#0d1a63;border:2px solid rgba(255,255,255,.3);box-shadow:inset 0 4px 10px rgba(0,4,30,.6),0 0 0 5px rgba(8,16,80,.35)}
+.meter-fill{position:relative;height:100%;width:0;border-radius:7px;background:linear-gradient(180deg,#fffbe8 0%,#ffe9a0 30%,#ffc93c 68%,#f2a417 100%);box-shadow:0 0 10px 2px rgba(255,201,60,.9),0 0 30px 8px rgba(255,201,60,.45),0 0 64px 20px rgba(240,83,47,.22);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.meter-fill::after{content:"";position:absolute;left:10px;right:10px;top:28%;height:30%;border-radius:4px;background:rgba(255,255,255,.9);filter:blur(3px)}
+.meter-fill.zero{box-shadow:none}
+.meter-pct{position:absolute;right:18px;top:50%;transform:translateY(-50%);font:800 22px/1 Gabarito,system-ui,sans-serif;color:var(--sun);text-shadow:0 0 12px rgba(255,201,60,.75);font-variant-numeric:tabular-nums;transition:color .3s}
+.meter.cheio .meter-pct{color:#141838;text-shadow:none}
+.meter-txt{margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.meter-txt b{font:800 20px/1.2 Gabarito,system-ui,sans-serif}
+.meter-txt span{font-size:14px;color:#c9d2ff}
 .list-head{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;margin-bottom:12px}
 .list-head p{margin:8px 0 0;color:var(--muted);max-width:40em}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -175,7 +181,7 @@ footer p{margin:0 0 6px}
 .wf{fill:#fff}
 @media(max-width:720px){.plan{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"cozinha cozinha" "sala quartos" "banheiro banheiro"}.room{min-height:150px;padding:14px}.steps,.faq{grid-template-columns:1fr;gap:18px}.faq{gap:0}.sec-tog .ico{width:46px;height:46px}}
 @media(max-width:420px){.room-meta{white-space:normal}.room-icons svg{width:44px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.room,.toast,.ph img,.chev,.chev svg{transition:none}.ph:hover img{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.meter-fill{transition:none}.room,.toast,.ph img,.chev,.chev svg{transition:none}.ph:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -190,7 +196,10 @@ footer p{margin:0 0 6px}
       <button class="btn btn-sun" id="share" type="button">Compartilhar a lista</button>
     </div>
     <nav class="plan" id="plan" aria-label="Cômodos do apê"></nav>
-    <div class="progress"><div class="segs" id="segs"></div><b id="progress-txt"></b><span>Toque num cômodo pra ver os itens.</span></div>
+    <div class="meter" id="meter" role="progressbar" aria-label="Presentes que já têm dono" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="meter-track"><div class="meter-fill zero" id="meter-fill"></div><span class="meter-pct" id="meter-pct">0%</span></div>
+      <div class="meter-txt"><b id="progress-txt"></b><span id="progress-sub"></span></div>
+    </div>
   </div>
 </header>
 
@@ -379,6 +388,28 @@ const aplicarFiltro = () => {
   ROOMS.forEach(r => { const s = document.getElementById('sec-' + r.id); s.hidden = !s.querySelector('.item:not([hidden])'); });
 };
 
+let pctAtual = 0, pctAnim;
+const medidor = (n, t) => {
+  const p = t ? Math.round(n / t * 100) : 0, f = 100 - p;
+  const frase = p === 0 ? 'Bora começar? Ninguém escolheu ainda' : p === 100 ? 'Casa completa! Valeu, galera' :
+    p < 25 ? `Começou! Faltam ${f}%` : p < 50 ? `Tá andando! Faltam ${f}%` : p < 75 ? `Passamos da metade! Faltam ${f}%` : `Reta final! Só faltam ${f}%`;
+  const m = document.getElementById('meter'), fill = document.getElementById('meter-fill'), txt = document.getElementById('meter-pct');
+  document.getElementById('progress-txt').textContent = frase;
+  document.getElementById('progress-sub').textContent = `${n} de ${t} presentes já têm dono. Toque num cômodo pra ver os itens.`;
+  m.setAttribute('aria-valuenow', p);
+  m.classList.toggle('cheio', p >= 88);
+  fill.classList.toggle('zero', p === 0);
+  requestAnimationFrame(() => { fill.style.width = p + '%'; });
+  const de = pctAtual, t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1400;
+  cancelAnimationFrame(pctAnim);
+  const passo = now => {
+    const k = dur ? Math.min(1, (now - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3);
+    txt.textContent = Math.round(de + (p - de) * e) + '%';
+    if (k < 1) pctAnim = requestAnimationFrame(passo);
+  };
+  pctAnim = requestAnimationFrame(passo);
+  pctAtual = p;
+};
 const render = () => {
   document.documentElement.style.setProperty('--n', ITEMS.length);
   document.getElementById('plan').innerHTML = ROOMS.map(r => {
@@ -395,11 +426,7 @@ const render = () => {
     else im.addEventListener('error', () => semFoto(im), {once:true});
   });
   const feitos = ITEMS.filter(tem).length;
-  document.getElementById('segs').innerHTML = ITEMS.map((_, i) => `<i class="${i < feitos ? 'on' : ''}"></i>`).join('');
-  document.getElementById('progress-txt').textContent =
-    feitos === 0 ? 'Nenhum item tem dono ainda. Escolha o seu!' :
-    feitos === ITEMS.length ? 'Tudo já tem dono! Veja as ideias extras.' :
-    `${feitos} de ${ITEMS.length} já têm dono. ${ITEMS.length - feitos === 1 ? 'Falta 1.' : `Faltam ${ITEMS.length - feitos}.`}`;
+  medidor(feitos, ITEMS.length);
   aplicarFiltro();
 };
 
