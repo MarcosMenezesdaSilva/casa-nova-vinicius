@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Portal do Vini e da Isadora</title>
+<meta name="theme-color" content="#2340c9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1129);--ink:light-dark(#141838,#eef0ff);--muted:light-dark(#4b5172,#aab0d4);--card:light-dark(#f3f5ff,#171b3a);--edge:light-dark(#dde2f7,#2b3060);--cobalt:light-dark(#2340c9,#1b2f9c);--sun:#ffc93c;--tomato:#f0532f;--ok:light-dark(#1d7a46,#4fd18a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.band{padding:clamp(24px,4vw,44px) max(5vw,16px)}
+.wrap{max-width:880px;margin-inline:auto}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(30px,5vw,46px);font-weight:800}
+h2{font-size:26px;font-weight:800}
+.hero{background:var(--cobalt);color:#fff}
+.hero p{margin:8px 0 0;color:#dfe5ff}
+.hero-row{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:flex-end}
+.btn{font:600 15px/1 "Instrument Sans",system-ui,sans-serif;border:0;border-radius:999px;padding:12px 18px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn-sun{background:var(--sun);color:#1b1a10}
+.btn-claim{background:var(--tomato);color:#fff}
+.btn-cobalt{background:var(--cobalt);color:#fff}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--edge)}
+.btn-ghost:hover{border-color:var(--ink)}
+.hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.4)}
+.btn:disabled{opacity:.6;cursor:wait}
+input{font:16px/1.3 "Instrument Sans",system-ui,sans-serif;padding:10px 14px;min-height:44px;border:1.5px solid var(--edge);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+.box{background:var(--card);border:1px solid var(--edge);border-radius:20px;padding:24px;max-width:480px}
+.box p{color:var(--muted);margin:8px 0 16px}
+.box form{display:grid;gap:10px}
+.resumo{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.resumo b{font-size:18px}
+.room{margin-top:32px}
+.room h2{padding-bottom:10px;border-bottom:3px solid var(--ink);margin-bottom:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--edge)}
+.row h3{font-size:18px}
+.row .preco{color:var(--muted);font-size:14px}
+.st{display:inline-block;margin-top:4px;font-size:14px;font-weight:600;padding:2px 10px;border-radius:999px}
+.st-livre{background:var(--card);color:var(--muted);border:1px solid var(--edge)}
+.st-tem{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.quem{font-size:15px;margin-top:4px}
+.quem small{color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.inline{display:flex;gap:8px;grid-column:1/-1}
+.inline input{flex:1}
+.msg{min-height:24px;font-weight:600}
+.msg.erro{color:var(--tomato)}
+[hidden]{display:none!important}
+@media(max-width:560px){.row{grid-template-columns:1fr}.acts{justify-content:flex-start}.inline{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header class="hero band">
+  <div class="wrap hero-row">
+    <div>
+      <h1>Portal do Vini e da Isadora</h1>
+      <p>Quem vai dar o quê, e quem pode ser liberado.</p>
+    </div>
+    <div class="acts">
+      <a class="btn btn-ghost" href="./">Ver a lista</a>
+      <button class="btn btn-sun" type="button" id="sair" hidden>Sair</button>
+    </div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+
+    <section id="v-config" hidden>
+      <div class="box"><h2>Falta conectar o banco</h2><p>Preencha o endereço e a chave do Supabase no arquivo config.js.</p></div>
+    </section>
+
+    <section id="v-login" hidden>
+      <div class="box">
+        <h2>Entrar</h2>
+        <p>Coloque seu e-mail. Chega um link de acesso; abra ele neste mesmo aparelho.</p>
+        <form id="f-login">
+          <label for="email">E-mail</label>
+          <input id="email" type="email" required autocomplete="email" inputmode="email">
+          <button class="btn btn-cobalt" type="submit">Receber link de acesso</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="v-negado" hidden>
+      <div class="box"><h2>Esse e-mail não tem acesso</h2><p id="negado-txt">Entre com o e-mail do Vini ou da Isadora.</p></div>
+    </section>
+
+    <section id="v-painel" hidden>
+      <div class="resumo"><b id="resumo"></b><button class="btn btn-ghost" type="button" id="atualizar">Atualizar</button></div>
+      <div id="lista"></div>
+    </section>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="itens.js"></script>
+<script>
+{
+const {ROOMS, ITEMS} = window.CASA;
+const SUPA = window.SUPA || {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = n => 'R$ ' + n.toLocaleString('pt-BR');
+const quando = d => new Date(d).toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
+const views = ['v-config', 'v-login', 'v-negado', 'v-painel'];
+const ver = v => views.forEach(x => $(x).hidden = x !== v);
+const msg = (t, erro) => { $('msg').textContent = t || ''; $('msg').classList.toggle('erro', !!erro); };
+
+if (!SUPA.url || !SUPA.key || !window.supabase) { ver('v-config'); }
+else {
+const db = window.supabase.createClient(SUPA.url, SUPA.key, {auth: {flowType: 'implicit', persistSession: true, detectSessionInUrl: true}});
+let linhas = new Map();
+const editando = new Set();
+const confirmando = new Set();
+
+const desenhar = () => {
+  const n = ITEMS.filter(i => linhas.has(i.id)).length;
+  $('resumo').textContent = `${n} de ${ITEMS.length} itens já têm dono`;
+  const extras = [...linhas.keys()].filter(id => !ITEMS.some(i => i.id === id));
+  const linha = (id, nome, preco) => {
+    const e = linhas.get(id);
+    const acts = e ? `
+        <button class="btn btn-ghost" type="button" data-editar="${id}">Trocar nome</button>
+        <button class="btn ${confirmando.has(id) ? 'btn-claim' : 'btn-ghost'}" type="button" data-liberar="${id}">${confirmando.has(id) ? 'Confirmar: liberar' : 'Liberar'}</button>` : '';
+    const form = !e || editando.has(id) ? `
+      <form class="inline" data-marcar="${id}">
+        <input name="nome" required maxlength="60" placeholder="Nome de quem vai dar" aria-label="Nome de quem vai dar ${esc(nome)}" value="${e ? esc(e.nome) : ''}">
+        <button class="btn btn-cobalt" type="submit">${e ? 'Salvar' : 'Marcar'}</button>
+        ${e ? `<button class="btn btn-ghost" type="button" data-cancelar="${id}">Cancelar</button>` : ''}
+      </form>` : '';
+    return `<div class="row">
+      <div>
+        <h3>${esc(nome)}</h3>
+        ${preco ? `<div class="preco">${preco}</div>` : ''}
+        ${e ? `<div class="quem"><span class="st st-tem">Já tem dono</span> <b>${esc(e.nome)}</b> <small>· ${e.origem === 'admin' ? 'marcado por vocês' : 'pelo site'} em ${quando(e.criado_em)}</small></div>` : '<span class="st st-livre">Livre</span>'}
+      </div>
+      <div class="acts">${acts}</div>
+      ${form}
+    </div>`;
+  };
+  $('lista').innerHTML = ROOMS.map(r => `
+    <section class="room"><h2>${esc(r.name)}</h2>
+      ${ITEMS.filter(i => i.room === r.id).map(i => linha(i.id, i.name, i.min === i.max ? brl(i.min) : `${brl(i.min)} a ${i.max.toLocaleString('pt-BR')}`)).join('')}
+    </section>`).join('') + (extras.length ? `<section class="room"><h2>Fora da lista</h2>${extras.map(id => linha(id, id, '')).join('')}</section>` : '');
+};
+
+const carregar = async () => {
+  const {data, error} = await db.from('escolhas').select('item_id,nome,origem,criado_em');
+  if (error) { msg('Não consegui carregar. Tenta atualizar.', true); return; }
+  linhas = new Map(data.map(d => [d.item_id, d]));
+  desenhar();
+};
+
+const entrar = async session => {
+  $('sair').hidden = !session;
+  if (!session) { ver('v-login'); return; }
+  const {data: ok, error} = await db.rpc('eh_admin');
+  if (error || !ok) { $('negado-txt').textContent = `${session.user.email} não está na lista de acesso. Entre com o e-mail do Vini ou da Isadora.`; ver('v-negado'); return; }
+  ver('v-painel');
+  await carregar();
+};
+
+db.auth.onAuthStateChange((_ev, session) => { setTimeout(() => entrar(session), 0); });
+
+$('f-login').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = $('email').value.trim();
+  const b = e.target.querySelector('button'); b.disabled = true;
+  const {error} = await db.auth.signInWithOtp({email, options: {emailRedirectTo: location.href.split('#')[0].split('?')[0]}});
+  b.disabled = false;
+  if (error) msg(/rate|limit/i.test(error.message) ? 'Muitos pedidos de link seguidos. Espera alguns minutos e tenta de novo.' : 'Não consegui mandar o link. Confere o e-mail e tenta de novo.', true);
+  else msg(`Link enviado pra ${email}. Abre o e-mail neste aparelho e toca no link.`);
+});
+
+$('sair').addEventListener('click', async () => { await db.auth.signOut(); msg(''); });
+$('atualizar').addEventListener('click', async () => { msg(''); await carregar(); msg('Lista atualizada.'); });
+
+$('lista').addEventListener('submit', async e => {
+  const f = e.target.closest('[data-marcar]');
+  if (!f) return;
+  e.preventDefault();
+  const id = f.dataset.marcar, nome = f.nome.value.trim();
+  if (!nome) return;
+  f.querySelector('button[type=submit]').disabled = true;
+  const {error} = linhas.has(id)
+    ? await db.from('escolhas').update({nome}).eq('item_id', id)
+    : await db.from('escolhas').insert({item_id: id, nome, origem: 'admin'});
+  editando.delete(id);
+  if (error) msg(error.code === '23505' ? 'Alguém acabou de escolher esse pelo site. Atualizei a lista.' : 'Não consegui salvar.', true);
+  else msg(`Salvo: ${nome}.`);
+  await carregar();
+});
+
+$('lista').addEventListener('click', async e => {
+  const ed = e.target.closest('[data-editar]');
+  if (ed) { editando.add(ed.dataset.editar); desenhar(); document.querySelector(`[data-marcar="${ed.dataset.editar}"] input`)?.focus(); return; }
+  const ca = e.target.closest('[data-cancelar]');
+  if (ca) { editando.delete(ca.dataset.cancelar); desenhar(); return; }
+  const lb = e.target.closest('[data-liberar]');
+  if (lb) {
+    const id = lb.dataset.liberar;
+    if (!confirmando.has(id)) { confirmando.add(id); desenhar(); setTimeout(() => { if (confirmando.delete(id)) desenhar(); }, 5000); return; }
+    confirmando.delete(id);
+    lb.disabled = true;
+    const {error} = await db.from('escolhas').delete().eq('item_id', id);
+    msg(error ? 'Não consegui liberar.' : 'Liberado. O item voltou a ficar livre na lista.', !!error);
+    await carregar();
+  }
+});
+
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !$('v-painel').hidden) carregar(); });
+}
+}
+</script>
+</body>
+</html>
