@@ -160,9 +160,9 @@ footer p{margin:0 0 6px}
     <path class="tf" d="M38 72Q41 97 62 100Q83 97 86 72Z"/>
     <path class="g" d="M36 34Q34 98 62 101Q90 98 88 34Z"/>
     <path class="s" d="M62 101V142M44 146H80"/>
-    <path class="yf" d="M104 58H126Q126 96 115 98Q104 96 104 58Z"/>
-    <path class="g" d="M102 26H128Q129 98 115 100Q101 98 102 26Z"/>
-    <path class="s" d="M115 100V142M100 146H130"/>
+    <path class="yf" d="M101 98H133L130 142H104Z"/>
+    <path class="g" d="M98 58H136L131 146H103Z"/>
+    <path class="s" d="M106 74H128"/>
   </symbol>
   <symbol id="i-panos" viewBox="0 0 160 160">
     <path class="y" d="M70 30H128V136Q99 142 70 136Z"/>
@@ -349,12 +349,14 @@ const ROOMS = [
   {id:'banheiro', name:'Banheiro', art:'o', icon:'i-armario'}
 ];
 const ITEMS = [
-  {id:'tacas', room:'cozinha', icon:'i-tacas', name:'Jogo de taças', min:70, max:150,
-   tip:'Seis unidades é o padrão. Cristal sem chumbo é mais resistente e costuma ir na lava-louças.',
+  {id:'tacas', room:'cozinha', icon:'i-tacas', name:'Copos e taças', sub:'Pro dia a dia e pra receber visita', min:35, max:150,
+   tip:'Um jogo de copos pro dia a dia e um de taças pra receber resolve. Seis unidades é o padrão; cristal sem chumbo costuma ir na lava-louças. Dá pra duas pessoas dividirem: uma dá os copos, outra as taças.',
    picks:[
+    {l:'Copos Oca Nadir 400 ml, 6 un.', q:'jogo 6 copos oca nadir', p:44, ml:'https://www.mercadolivre.com.br/jogo-6-copos-agua-suco-oca-nadir-400ml-vidro-transparente-drinks-mesa-posta/p/MLB24204730', img:'721944-MLA95933906635_102025-E.webp'},
+    {l:'Copo americano Nadir 190 ml, kit 24 un.', q:'kit copo americano nadir', p:38, ml:'https://www.mercadolivre.com.br/copo-americano-copo-nadir-kit-24-unidades-190ml/p/MLB23246066', img:'925975-MLA117751158469_092026-E.webp'},
+    {l:'Copos baixos de cristal Bohemia Kate 300 ml, 6 un.', q:'jogo 6 copos cristal bohemia', p:145, ml:'https://www.mercadolivre.com.br/jogo-6-copos-cristal-bohemia-kate-whisky-300ml-elegante/up/MLBU4670922089', img:'945627-MLB114612538702_082026-E--jogo-6-copos-cristal-bohemia-kate-whisky-300ml-elegante.webp'},
     {l:'Taças de cristal Bohemia Ardea 540 ml, 6 un.', q:'jogo 6 taças cristal bohemia vinho', p:114, ml:'https://www.mercadolivre.com.br/jogo-6-tacas-cristal-bohemia-agua-vinho-540ml-linha-ardea/p/MLB25450721', img:'760154-MLA99492506990_112025-E.webp'},
-    {l:'Taças de vidro Nadir Barone 490 ml, 6 un.', q:'jogo 6 taças vidro água vinho', p:75, ml:'https://www.mercadolivre.com.br/jogo-6-tacas-de-vidro-vinhoagua-490ml-nadir-figueiredo-barone/p/MLB23597116', img:'668259-MLA96125061659_102025-E.webp'},
-    {l:'Taças de espumante Bohemia Xtra 210 ml, 6 un.', q:'jogo 6 taças espumante cristal', p:126, ml:'https://www.mercadolivre.com.br/6-tacas-de-cristal-para-champagne-210ml-linha-xtra-bohemia/p/MLB26365271', img:'722595-MLA95935655175_102025-E.webp'}]},
+    {l:'Taças de vidro Nadir Barone 490 ml, 6 un.', q:'jogo 6 taças vidro água vinho', p:75, ml:'https://www.mercadolivre.com.br/jogo-6-tacas-de-vidro-vinhoagua-490ml-nadir-figueiredo-barone/p/MLB23597116', img:'668259-MLA96125061659_102025-E.webp'}]},
   {id:'panos', room:'cozinha', icon:'i-panos', name:'Panos de prato', min:25, max:60,
    tip:'Kits de 5 a 10 peças rendem mais. Algodão seca melhor a louça; microfibra seca rápido no varal.',
    picks:[
