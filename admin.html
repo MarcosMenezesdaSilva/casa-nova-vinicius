@@ -288,7 +288,8 @@ const entrar = async session => {
   $('sair').hidden = !session;
   if (!session) { ver('v-login'); return; }
   const {data: ok, error} = await db.rpc('eh_admin');
-  if (error || !ok) { $('negado-txt').textContent = `${session.user.email} não está na lista de acesso.`; ver('v-negado'); return; }
+  if (error) { $('negado-txt').textContent = `Não consegui conferir o acesso de ${session.user.email} agora (${error.message || 'erro'}). Recarregue a página; se continuar, toque em Sair e entre de novo.`; ver('v-negado'); return; }
+  if (!ok) { $('negado-txt').textContent = `${session.user.email} não está na lista de acesso. Confira se esse é o e-mail cadastrado na tabela admins do Supabase.`; ver('v-negado'); return; }
   ver('v-painel');
   await carregar();
 };
