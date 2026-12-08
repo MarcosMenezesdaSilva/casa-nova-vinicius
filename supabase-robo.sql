@@ -1,0 +1,7 @@
+-- Robô aspirador na Sala. Cole no SQL Editor e clique em Run.
+insert into public.itens (id, room, ordem, icon, name, sub, idea, min, max, tip, picks)
+select 'robo', 'sala', coalesce(max(ordem), 0) + 10, 'i-robo', 'Robô aspirador', 'O próximo sonho da galera, boa pra vaquinha', true, 1070, 2350,
+  'Aspira sozinho pelo app, e os modelos com mop também passam pano. Base autolimpante esvazia o pó sozinha. Confira a voltagem do apê antes.',
+  '[{"l":"Xiaomi Vacuum E10, aspira e passa pano","q":"robô aspirador xiaomi vacuum e10","p":1073,"ml":"https://www.mercadolivre.com.br/xiaomi-vacuum-e10-b112-robo-aspirador-de-po-inteligente-branco-e-preto/p/MLB24237954","img":"769155-MLA100013097399_122025-E.webp"},{"l":"Electrolux ERB80 com mapeamento e base autolimpante","q":"robô aspirador electrolux erb80 base autolimpante","p":1999,"ml":"https://www.mercadolivre.com.br/robo-aspirador-electrolux-4-em-1-wi-fi-experience-ate-1h40-mapeamento-e-base-autolimpante-erb80/p/MLB56560210","img":"854453-MLA110600692480_052026-E.webp"},{"l":"WAP Robot W4000 com estação autolimpante e mop giratório","q":"robô aspirador wap w4000","p":2349,"ml":"https://www.mercadolivre.com.br/robo-aspirador-de-po-wap-robot-w4000-estacao-autolimpante-mapeamento-lds-360-passa-pano-com-mop-giratorio/p/MLB42518869","img":"990287-MLA99936567695_112025-E.webp"}]'::jsonb
+from public.itens where room = 'sala'
+on conflict (id) do nothing;

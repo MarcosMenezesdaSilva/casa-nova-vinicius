@@ -65,6 +65,12 @@ const ITEMS = [
     {l:'Tripé Jayden com cúpula off-white, 148 cm', q:'luminária de chão tripé cúpula', p:202, ml:'https://www.mercadolivre.com.br/luminaria-tripe-jayden-de-chao-com-cupula-off-white-e-base-de-metal-preto-148-cm/p/MLB65216955', img:'630158-MLA122257460963_112026-E.webp'},
     {l:'Coluna nórdica LucZeng com cúpula branca', q:'luminária de chão coluna nórdica', p:209, ml:'https://www.mercadolivre.com.br/luminaria-de-chao-coluna-luczeng-nordica-com-cupula-branca-para-quarto-e-sala/p/MLB66535505', img:'634820-MLA118150982641_092026-E.webp'},
     {l:'Coluna articulada de leitura', q:'luminária de chão articulada leitura', p:113, ml:'https://www.mercadolivre.com.br/luminaria-abajur-metal-articulada-pedestal-chao-coluna-leitura-cupula-branco-flexivel/p/MLB66399229', img:'823279-MLA108593182009_032026-E.webp'}]},
+  {id:'robo', room:'sala', icon:'i-robo', name:'Robô aspirador', idea:true, sub:'O próximo sonho da galera, boa pra vaquinha', min:1070, max:2350,
+   tip:'Aspira sozinho pelo app, e os modelos com mop também passam pano. Base autolimpante esvazia o pó sozinha. Confira a voltagem do apê antes.',
+   picks:[
+    {l:'Xiaomi Vacuum E10, aspira e passa pano', q:'robô aspirador xiaomi vacuum e10', p:1073, ml:'https://www.mercadolivre.com.br/xiaomi-vacuum-e10-b112-robo-aspirador-de-po-inteligente-branco-e-preto/p/MLB24237954', img:'769155-MLA100013097399_122025-E.webp'},
+    {l:'Electrolux ERB80 com mapeamento e base autolimpante', q:'robô aspirador electrolux erb80 base autolimpante', p:1999, ml:'https://www.mercadolivre.com.br/robo-aspirador-electrolux-4-em-1-wi-fi-experience-ate-1h40-mapeamento-e-base-autolimpante-erb80/p/MLB56560210', img:'854453-MLA110600692480_052026-E.webp'},
+    {l:'WAP Robot W4000 com estação autolimpante e mop giratório', q:'robô aspirador wap w4000', p:2349, ml:'https://www.mercadolivre.com.br/robo-aspirador-de-po-wap-robot-w4000-estacao-autolimpante-mapeamento-lds-360-passa-pano-com-mop-giratorio/p/MLB42518869', img:'990287-MLA99936567695_112025-E.webp'}]},
   {id:'cama', room:'quartos', icon:'i-cama', name:'Jogo de cama', idea:true, min:30, max:500,
    tip:'Confirme o tamanho da cama (casal ou queen) antes. Lençol avulso é barato; jogo completo com fronhas é o presente mais caprichado.',
    picks:[
