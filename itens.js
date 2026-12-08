@@ -94,5 +94,6 @@ const ITEMS = [
     {l:'Kit 4 toalhões de banho de algodão', q:'kit 4 toalhas banho gigante algodão', p:64, ml:'https://www.mercadolivre.com.br/jogo-c-4-toalha-de-banho-gigante-toalhao-algodao/p/MLB28522777', img:'753043-MLA110476514677_042026-E.webp'},
     {l:'Kit 2 tapetes de banheiro antiderrapantes', q:'kit tapete banheiro antiderrapante', p:28, ml:'https://www.mercadolivre.com.br/kit-2-tapete-de-banheiro-antiderrapante-super-suave-60x40cm-cor-cinza/p/MLB80251908', img:'790250-MLA117204688874_102026-E.webp'}]}
 ];
-return {NOME, ZAP_VINI, ROOMS, ITEMS};
+const IMG = "https://http2.mlstatic.com/D_Q_NP_2X_";
+return {NOME, ZAP_VINI, ROOMS, ITEMS, IMG};
 })();

@@ -71,6 +71,7 @@ h3{font-size:22px;font-weight:800}
 .chip{font:600 15px/1 "Instrument Sans",system-ui,sans-serif;border:1.5px solid var(--edge);background:var(--bg);color:var(--ink);border-radius:999px;padding:11px 16px;min-height:44px;cursor:pointer}
 .chip:hover{border-color:var(--cobalt)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.carregando{color:var(--muted);padding:24px 0}
 .sec{padding-top:28px;scroll-margin-top:12px}
 .sec[hidden],.grid[hidden]{display:none}
 .sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;padding-bottom:16px;border-bottom:3px solid var(--ink)}
@@ -178,119 +179,6 @@ footer p{margin:0 0 6px}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-tacas" viewBox="0 0 160 160">
-    <path class="tf" d="M38 72Q41 97 62 100Q83 97 86 72Z"/>
-    <path class="g" d="M36 34Q34 98 62 101Q90 98 88 34Z"/>
-    <path class="s" d="M62 101V142M44 146H80"/>
-    <path class="yf" d="M101 98H133L130 142H104Z"/>
-    <path class="g" d="M98 58H136L131 146H103Z"/>
-    <path class="s" d="M106 74H128"/>
-  </symbol>
-  <symbol id="i-panos" viewBox="0 0 160 160">
-    <path class="y" d="M70 30H128V136Q99 142 70 136Z"/>
-    <path class="w" d="M32 30H96V144Q64 150 32 144Z"/>
-    <path class="tf" d="M34 46H94V56H34ZM34 62H94V66H34ZM34 122H94V126H34ZM34 131H94V139Q64 144 34 139Z"/>
-    <path class="s" d="M14 30H146"/>
-    <circle class="y" cx="14" cy="30" r="7"/><circle class="y" cx="146" cy="30" r="7"/>
-  </symbol>
-  <symbol id="i-sal" viewBox="0 0 160 160">
-    <rect class="g" x="20" y="66" width="62" height="80" rx="12"/>
-    <path class="wf" d="M25 100H77V132Q77 141 68 141H34Q25 141 25 132Z"/>
-    <rect class="m" x="15" y="56" width="72" height="14" rx="5"/>
-    <circle class="m" cx="51" cy="48" r="6"/>
-    <rect class="t" x="96" y="94" width="48" height="52" rx="18"/>
-    <ellipse class="y" cx="120" cy="94" rx="27" ry="7"/>
-    <circle class="y" cx="120" cy="83" r="5"/>
-  </symbol>
-  <symbol id="i-travessas" viewBox="0 0 160 160">
-    <path class="m" d="M12 122H148L140 148H20Z"/>
-    <path class="yf" d="M30 100H130L127 115H33Z"/>
-    <path class="g" d="M24 84H136L129 118H31Z"/>
-    <path class="s" d="M24 90H13M136 90H147"/>
-    <path class="tf" d="M50 62H110Q106 78 80 78Q54 78 50 62Z"/>
-    <path class="g" d="M46 50H114Q112 81 80 81Q48 81 46 50Z"/>
-  </symbol>
-  <symbol id="i-cafe" viewBox="0 0 160 160">
-    <rect class="k" x="96" y="26" width="38" height="116" rx="8"/>
-    <rect class="k" x="24" y="20" width="110" height="30" rx="10"/>
-    <rect class="k" x="20" y="134" width="120" height="14" rx="5"/>
-    <path class="cf" d="M40 98H90L93 130H37Z"/>
-    <path class="g" d="M42 64H88L94 130H36Z"/>
-    <path class="s" d="M91 78Q106 80 101 114M65 50V57"/>
-    <circle class="tf" cx="115" cy="118" r="5"/>
-  </symbol>
-  <symbol id="i-escorredor" viewBox="0 0 160 160">
-    <rect class="w" x="32" y="54" width="11" height="82" rx="5"/>
-    <rect class="y" x="49" y="58" width="11" height="78" rx="5"/>
-    <rect class="w" x="66" y="62" width="11" height="74" rx="5"/>
-    <path class="t" d="M98 96H126V128Q126 134 120 134H104Q98 134 98 128Z"/>
-    <path class="s" d="M126 104Q138 106 134 120Q132 126 126 126"/>
-    <path class="s" d="M18 100H142M20 100V134M35 100V134M50 100V134M65 100V134M80 100V134M95 100V134M110 100V134M125 100V134M140 100V134"/>
-    <rect class="m" x="12" y="134" width="136" height="12" rx="4"/>
-  </symbol>
-  <symbol id="i-lava" viewBox="0 0 160 160">
-    <circle class="g" cx="118" cy="20" r="9"/><circle class="g" cx="136" cy="34" r="6"/><circle class="g" cx="104" cy="8" r="5"/>
-    <rect class="w" x="24" y="34" width="112" height="114" rx="8"/>
-    <path class="k" d="M24 58V42Q24 34 32 34H128Q136 34 136 42V58Z"/>
-    <circle class="yf" cx="108" cy="46" r="4"/><circle class="tf" cx="122" cy="46" r="4"/>
-    <rect class="m" x="40" y="44" width="40" height="6" rx="3"/>
-    <rect class="m" x="44" y="70" width="72" height="8" rx="4"/>
-    <path class="s" d="M36 92H124M36 136H124"/>
-  </symbol>
-  <symbol id="i-manta" viewBox="0 0 160 160">
-    <rect class="y" x="18" y="112" width="124" height="34" rx="9"/>
-    <path class="tf" d="M19 124H141V131H19Z"/>
-    <rect class="w" x="28" y="84" width="104" height="30" rx="9"/>
-    <path class="s" d="M44 92V106M58 92V106M72 92V106M86 92V106M100 92V106M114 92V106"/>
-    <path class="t" d="M44 36Q80 26 116 36Q124 58 116 80Q80 88 44 80Q36 58 44 36Z"/>
-  </symbol>
-  <symbol id="i-luminaria" viewBox="0 0 160 160">
-    <path class="g" d="M46 62H114L128 92H32Z"/>
-    <path class="y" d="M56 14H104L116 60H44Z"/>
-    <path class="s" d="M80 60V104M80 104L52 148M80 104L108 148M80 104V148"/>
-  </symbol>
-  <symbol id="i-cama" viewBox="0 0 160 160">
-    <rect class="y" x="18" y="38" width="124" height="62" rx="9"/>
-    <rect class="w" x="30" y="68" width="44" height="24" rx="9"/>
-    <rect class="w" x="86" y="68" width="44" height="24" rx="9"/>
-    <rect class="w" x="10" y="90" width="140" height="20" rx="6"/>
-    <rect class="t" x="10" y="102" width="140" height="30" rx="6"/>
-    <path class="s" d="M20 134V148M140 134V148"/>
-  </symbol>
-  <symbol id="i-travesseiro" viewBox="0 0 160 160">
-    <path class="w" d="M22 100Q80 88 138 100Q146 122 138 142Q80 152 22 142Q14 122 22 100Z"/>
-    <path class="y" d="M30 52Q80 40 130 52Q138 74 130 94Q80 104 30 94Q22 74 30 52Z"/>
-    <path class="s" d="M50 66Q80 60 110 66"/>
-  </symbol>
-  <symbol id="i-abajur" viewBox="0 0 160 160">
-    <path class="y" d="M50 16H110L124 64H36Z"/>
-    <path class="s" d="M80 64V94"/>
-    <ellipse class="m" cx="80" cy="98" rx="20" ry="6"/>
-    <rect class="t" x="30" y="104" width="100" height="44" rx="5"/>
-    <path class="s" d="M30 126H130"/>
-    <circle class="yf" cx="80" cy="115" r="3.5"/><circle class="yf" cx="80" cy="137" r="3.5"/>
-  </symbol>
-  <symbol id="i-armario" viewBox="0 0 160 160">
-    <rect class="y" x="16" y="40" width="128" height="106" rx="6"/>
-    <rect class="g" x="24" y="48" width="64" height="90" rx="3"/>
-    <path class="s" d="M36 66L54 56M36 84L72 64"/>
-    <circle class="m" cx="82" cy="94" r="3.5"/>
-    <rect class="k" x="96" y="48" width="40" height="90" rx="3"/>
-    <path class="s" d="M96 94H136"/>
-    <rect class="t" x="103" y="68" width="11" height="24" rx="3"/>
-    <rect class="w" x="119" y="74" width="10" height="18" rx="3"/>
-    <rect class="w" x="104" y="112" width="26" height="24" rx="4"/>
-    <path class="tf" d="M104 120H130V126H104Z"/>
-  </symbol>
-  <symbol id="i-toalha" viewBox="0 0 160 160">
-    <rect class="w" x="28" y="98" width="104" height="30" rx="9"/>
-    <rect class="y" x="34" y="70" width="92" height="30" rx="9"/>
-    <rect class="t" x="40" y="42" width="80" height="30" rx="9"/>
-    <path class="s" d="M40 60H120M34 88H126M28 116H132"/>
-    <rect class="m" x="12" y="134" width="136" height="12" rx="6"/>
-  </symbol>
-</svg>
 
 <header class="hero band">
   <div class="wrap">
@@ -321,7 +209,7 @@ footer p{margin:0 0 6px}
         <button class="chip" type="button" data-f="mais200" aria-pressed="false">Acima de R$ 200</button>
       </div>
     </div>
-    <div id="secs"></div>
+    <div id="secs"><p class="carregando">Carregando a lista...</p></div>
   </div>
 </main>
 
@@ -364,18 +252,19 @@ footer p{margin:0 0 6px}
 <dialog class="dlg" id="escolha" aria-labelledby="escolha-corpo"><div class="dlg-in" id="escolha-corpo"></div></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="icones.js"></script>
 <script src="config.js"></script>
 <script src="itens.js"></script>
 <script>
 {
-const {NOME, ZAP_VINI, ROOMS, ITEMS} = window.CASA;
+const {NOME, ZAP_VINI, ROOMS, IMG} = window.CASA;
+let ITEMS = window.CASA.ITEMS;
 const EXTRAS = [
   ['Cozinha', ['Tábua de corte','Potes herméticos','Utensílios de silicone','Garrafa térmica','Chaleira','Jarra de vidro','Porta-temperos']],
   ['Mesa', ['Jogo americano','Conjunto de xícaras','Porta-guardanapo','Toalha de mesa']],
   ['Casa', ['Porta-chaves','Vela aromática','Difusor de ambiente','Quadro decorativo']],
   ['Área de serviço', ['Cesto de roupa','Varal de chão','Kit vassoura e rodo']]
 ];
-const IMG = 'https://http2.mlstatic.com/D_Q_NP_2X_';
 const STORES = [
   {n:'Amazon', c:'#ff9900', u:q=>'https://www.amazon.com.br/s?k='+encodeURIComponent(q)},
   {n:'Mercado Livre', c:'#ffe600', u:q=>'https://lista.mercadolivre.com.br/'+encodeURIComponent(q.replace(/ /g,'-'))},
@@ -383,7 +272,7 @@ const STORES = [
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl = n => 'R$ ' + n.toLocaleString('pt-BR');
-const faixa = (a, b) => a === b ? brl(a) : `${brl(a)} a ${b.toLocaleString('pt-BR')}`;
+const faixa = (a, b) => !b ? '' : a === b ? brl(a) : `${brl(a)} a ${b.toLocaleString('pt-BR')}`;
 const pageUrl = () => (window.top === window && /^https?:$/.test(location.protocol)) ? location.href.split('#')[0] : '';
 const wa = (msg, num = '') => `https://wa.me/${num}?text=` + encodeURIComponent(msg + (pageUrl() ? ` Lista: ${pageUrl()}` : ''));
 const roomOf = id => ROOMS.find(r => r.id === id);
@@ -414,7 +303,6 @@ const waItemDiv = it => wa(`Alguém topa dividir ${it.name.toLowerCase()} comigo
 const waRoomDiv = r => { const l = itemsOf(r).filter(i => !tem(i)), [a, b] = total(l); return wa(`Bora dividir ${comodo(r)} da casa nova do ${NOME}? São ${l.length} itens, de ${brl(a)} a ${b.toLocaleString('pt-BR')} no total.`); };
 const waAntigo = l => wa(`Oi Vini! Vou te dar ${lista(l.map(i => i.name.toLowerCase()))} pra casa nova. Pode marcar como já tem dono!`, ZAP_VINI);
 
-document.documentElement.style.setProperty('--n', ITEMS.length);
 
 const claimRow = it => {
   if (eMeu(it)) return `
@@ -438,18 +326,18 @@ const card = it => `
         <h3>${esc(it.name)}</h3>
         ${it.sub ? `<div class="sub">${esc(it.sub)}</div>` : ''}
         ${it.idea ? '<span class="idea">Ideia da galera</span>' : ''}
-        <div class="price">${faixa(it.min, it.max)} <small>aprox.</small></div>
+        ${it.max ? `<div class="price">${faixa(it.min, it.max)} <small>aprox.</small></div>` : ""}
         ${eMeu(it) ? '<span class="badge badge-meu">Você vai dar</span>' : tem(it) ? '<span class="badge">Já tem dono</span>' : ''}
       </div>
     </div>
-    <p class="tip">${esc(it.tip)}</p>
+    ${it.tip ? `<p class="tip">${esc(it.tip)}</p>` : ""}
     <ul class="picks">${it.picks.map(pk => `
       <li>
-        <a class="ph" href="${esc(pk.ml)}" target="_blank" rel="noopener" data-icon="${it.icon}"><img src="${esc(pk.src || IMG + pk.img)}" alt="${esc(pk.l)}" loading="lazy" referrerpolicy="no-referrer"></a>
+        ${pk.src || pk.img ? `<a class="ph" href="${esc(pk.ml)}" target="_blank" rel="noopener" data-icon="${it.icon}"><img src="${esc(pk.src || IMG + pk.img)}" alt="${esc(pk.l)}" loading="lazy" referrerpolicy="no-referrer"></a>` : `<a class="ph ph-ico" href="${esc(pk.ml)}" target="_blank" rel="noopener" aria-label="${esc(pk.l)}">${ico(it.icon)}</a>`}
         <div class="pinfo">
           <b>${esc(pk.l)}</b>
           <span class="pp">cerca de <strong>${brl(pk.p)}</strong> ${pk.loja ? 'na ' + esc(pk.loja) : 'no Mercado Livre'}</span>
-          <span class="stores">${pk.loja ? `<a class="store" href="${esc(pk.ml)}" target="_blank" rel="noopener"><i style="background:#ff7a00"></i>${esc(pk.loja)}</a>` : ''}${STORES.map(s =>
+          <span class="stores">${pk.loja ? `<a class="store" href="${esc(pk.ml)}" target="_blank" rel="noopener"><i style="background:#ff7a00"></i>${esc(pk.loja)}</a>` : ''}${STORES.filter(s => s.n !== pk.loja).map(s =>
             `<a class="store" href="${esc(s.n === 'Mercado Livre' && !pk.loja ? pk.ml : s.u(pk.q))}" target="_blank" rel="noopener"><i style="background:${s.c}"></i>${s.n}</a>`).join('')}</span>
         </div>
       </li>`).join('')}
@@ -492,6 +380,7 @@ const aplicarFiltro = () => {
 };
 
 const render = () => {
+  document.documentElement.style.setProperty('--n', ITEMS.length);
   document.getElementById('plan').innerHTML = ROOMS.map(r => {
     const l = itemsOf(r), [a, b] = total(l), n = l.filter(tem).length;
     return `<a class="room" href="#sec-${r.id}" data-room="${r.id}" style="grid-area:${r.id}"${n === l.length ? ' data-tag="já tem dono"' : ''}>
@@ -518,14 +407,25 @@ document.getElementById('extras').innerHTML = EXTRAS.map(([room, l]) => `
   <div><h3>${esc(room)}</h3><div class="stores">${l.map(n =>
     `<a class="store" href="${esc(STORES[1].u(n))}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</div></div>`).join('');
 
-const carregar = async () => {
-  if (!db) return;
+const ordemSala = id => ROOMS.findIndex(r => r.id === id);
+const buscarItens = async () => {
+  const {data, error} = await db.from('itens').select('*');
+  if (error || !data || !data.length) return;
+  ITEMS = data.filter(i => ordemSala(i.room) >= 0)
+    .sort((a, b) => ordemSala(a.room) - ordemSala(b.room) || a.ordem - b.ordem)
+    .map(i => ({...i, sub: i.sub || '', tip: i.tip || '', picks: Array.isArray(i.picks) ? i.picks : []}));
+};
+const buscarTomados = async () => {
   const {data, error} = await db.rpc('itens_escolhidos');
   if (error) return;
   tomados = new Set(data);
   const antes = meu.itens.length;
   meu.itens = meu.itens.filter(id => tomados.has(id));
   if (meu.itens.length !== antes) gravar(meu);
+};
+const carregar = async () => {
+  if (!db) return;
+  await Promise.all([buscarItens(), buscarTomados()]);
   render();
 };
 
@@ -547,10 +447,12 @@ const abrirHash = () => {
   document.getElementById(id)?.scrollIntoView();
 };
 
-render();
-abrirHash();
+(async () => {
+  if (db) await Promise.race([Promise.all([buscarItens(), buscarTomados()]).catch(() => {}), new Promise(r => setTimeout(r, 3000))]);
+  render();
+  abrirHash();
+})();
 window.addEventListener('hashchange', abrirHash);
-carregar();
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') carregar(); });
 
 // Janela de escolha: nome, confirmação e aviso no WhatsApp

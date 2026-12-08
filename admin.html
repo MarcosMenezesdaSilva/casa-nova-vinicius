@@ -10,49 +10,94 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1129);--ink:light-dark(#141838,#eef0ff);--muted:light-dark(#4b5172,#aab0d4);--card:light-dark(#f3f5ff,#171b3a);--edge:light-dark(#dde2f7,#2b3060);--cobalt:light-dark(#2340c9,#1b2f9c);--sun:#ffc93c;--tomato:#f0532f;--ok:light-dark(#1d7a46,#4fd18a)}
+/* Portal de gestão: denso e direto. Mesmo azul do site; cada cômodo é uma faixa com seus cards lado a lado. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fd,#0e1129);--surface:light-dark(#ffffff,#171b3a);--ink:light-dark(#141838,#eef0ff);--muted:light-dark(#4b5172,#aab0d4);--edge:light-dark(#dde2f7,#2b3060);--cobalt:light-dark(#2340c9,#1b2f9c);--cobalt-ink:light-dark(#2340c9,#8fa2ff);--sun:#ffc93c;--tomato:#f0532f;--ok:light-dark(#1d7a46,#4fd18a);--line:#fff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
-.band{padding:clamp(24px,4vw,44px) max(5vw,16px)}
-.wrap{max-width:880px;margin-inline:auto}
+.band{padding:clamp(22px,3.4vw,40px) max(4vw,16px)}
+.wrap{max-width:1320px;margin-inline:auto}
 h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(30px,5vw,46px);font-weight:800}
-h2{font-size:26px;font-weight:800}
+h1{font-size:clamp(28px,4.4vw,44px);font-weight:800}
+h2{font-size:clamp(24px,2.6vw,30px);font-weight:800}
+h3{font-size:18px;font-weight:800}
 .hero{background:var(--cobalt);color:#fff}
-.hero p{margin:8px 0 0;color:#dfe5ff}
+.hero p{margin:6px 0 0;color:#dfe5ff}
 .hero-row{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:flex-end}
-.btn{font:600 15px/1 "Instrument Sans",system-ui,sans-serif;border:0;border-radius:999px;padding:12px 18px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
-.btn:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{font:600 15px/1 "Instrument Sans",system-ui,sans-serif;border:0;border-radius:999px;padding:11px 16px;min-height:42px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.lnk:focus-visible,.ico-opt:focus-within{outline:3px solid var(--sun);outline-offset:2px}
 .btn-sun{background:var(--sun);color:#1b1a10}
 .btn-claim{background:var(--tomato);color:#fff}
 .btn-cobalt{background:var(--cobalt);color:#fff}
 .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--edge)}
 .btn-ghost:hover{border-color:var(--ink)}
-.hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.4)}
+.hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.45)}
 .btn:disabled{opacity:.6;cursor:wait}
-input{font:16px/1.3 "Instrument Sans",system-ui,sans-serif;padding:10px 14px;min-height:44px;border:1.5px solid var(--edge);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
-.box{background:var(--card);border:1px solid var(--edge);border-radius:20px;padding:24px;max-width:480px}
+.lnk{background:none;border:0;padding:6px 2px;font:600 14px/1.2 "Instrument Sans",system-ui,sans-serif;color:var(--cobalt-ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lnk.perigo{color:var(--tomato)}
+input,select,textarea{font:15px/1.35 "Instrument Sans",system-ui,sans-serif;padding:9px 12px;min-height:42px;border:1.5px solid var(--edge);border-radius:10px;background:var(--surface);color:var(--ink);width:100%}
+textarea{min-height:70px;resize:vertical}
+label{font-weight:600;font-size:14px;display:block;margin-bottom:4px}
+.box{background:var(--surface);border:1px solid var(--edge);border-radius:20px;padding:24px;max-width:480px}
 .box p{color:var(--muted);margin:8px 0 16px}
 .box form{display:grid;gap:10px}
-.resumo{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;margin-bottom:8px}
-.resumo b{font-size:18px}
-.room{margin-top:32px}
-.room h2{padding-bottom:10px;border-bottom:3px solid var(--ink);margin-bottom:8px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--edge)}
-.row h3{font-size:18px}
-.row .preco{color:var(--muted);font-size:14px}
-.st{display:inline-block;margin-top:4px;font-size:14px;font-weight:600;padding:2px 10px;border-radius:999px}
-.st-livre{background:var(--card);color:var(--muted);border:1px solid var(--edge)}
-.st-tem{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
-.quem{font-size:15px;margin-top:4px}
-.quem small{color:var(--muted)}
-.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
-.inline{display:flex;gap:8px;grid-column:1/-1}
-.inline input{flex:1}
-.msg{min-height:24px;font-weight:600}
+.msg{min-height:24px;font-weight:600;margin:0 0 8px}
 .msg.erro{color:var(--tomato)}
+.topo{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--edge);border-radius:18px;padding:16px 20px}
+.topo b{font:800 24px/1.1 Gabarito,system-ui,sans-serif}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stat{font-size:14px;border:1px solid var(--edge);border-radius:999px;padding:5px 12px;color:var(--muted);text-decoration:none}
+.stat strong{color:var(--ink)}
+.aviso{margin-top:16px;background:color-mix(in srgb,var(--sun) 28%,var(--surface));border:1px solid color-mix(in srgb,var(--sun) 60%,transparent);border-radius:16px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+.aviso p{margin:0;max-width:52em}
+.sala{margin-top:36px;scroll-margin-top:12px}
+.sala-h{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between;padding-bottom:12px;border-bottom:3px solid var(--ink);margin-bottom:16px}
+.sala-h p{margin:4px 0 0;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--edge);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.card.tem{border-color:color-mix(in srgb,var(--ok) 55%,var(--edge))}
+.c-top{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center}
+.ico{display:block;background:var(--cobalt);border-radius:12px;width:52px;height:52px;padding:4px}
+.ico svg{width:100%;height:100%;display:block}
+.c-sub{color:var(--muted);font-size:14px;margin-top:2px}
+.st{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px}
+.st-livre{background:var(--bg);color:var(--muted);border:1px solid var(--edge)}
+.st-tem{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.quem{display:flex;flex-direction:column;gap:2px}
+.quem b{font-size:17px}
+.quem small{color:var(--muted)}
+.c-acts{display:flex;flex-wrap:wrap;gap:8px}
+.c-form{display:flex;gap:8px}
+.c-form input{flex:1}
+.c-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--edge);display:flex;gap:16px;align-items:center}
+.novo{border:2px dashed var(--edge);background:transparent;color:var(--muted);border-radius:18px;min-height:160px;font:600 16px/1.3 "Instrument Sans",system-ui,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.novo:hover{border-color:var(--cobalt-ink);color:var(--cobalt-ink)}
+.novo span{font-size:30px;line-height:1}
 [hidden]{display:none!important}
-@media(max-width:560px){.row{grid-template-columns:1fr}.acts{justify-content:flex-start}.inline{flex-wrap:wrap}}
+/* Editor de item */
+.dlg{border:0;padding:0;border-radius:20px;background:var(--surface);color:var(--ink);width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 20px 60px rgba(10,14,40,.4)}
+.dlg::backdrop{background:rgba(14,17,41,.6)}
+.dlg form{display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}
+.dlg-h{padding:20px 24px 12px;border-bottom:1px solid var(--edge)}
+.dlg-b{padding:16px 24px;overflow:auto;display:grid;gap:14px}
+.dlg-f{padding:14px 24px;border-top:1px solid var(--edge);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dlg-f .msg{margin:0 auto 0 0}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tres{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.check{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px}
+.check input{width:20px;min-height:20px}
+.icos{display:flex;flex-wrap:wrap;gap:8px}
+.ico-opt{position:relative;cursor:pointer;border-radius:12px}
+.ico-opt input{position:absolute;opacity:0;width:1px;height:1px}
+.ico-opt .ico{width:48px;height:48px;opacity:.55;border:3px solid transparent}
+.ico-opt input:checked + .ico{opacity:1;border-color:var(--sun)}
+.opcoes{display:grid;gap:10px}
+.opc{border:1px solid var(--edge);border-radius:14px;padding:12px;display:grid;gap:10px;background:var(--bg)}
+.opc-h{display:flex;justify-content:space-between;align-items:center}
+.opc-h b{font-size:14px}
+.dica{font-size:13px;color:var(--muted);margin:2px 0 0}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:600;font-size:14px;margin-bottom:6px;padding:0}
+@media(max-width:600px){.duas,.tres{grid-template-columns:1fr}.c-form{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -60,10 +105,10 @@ input{font:16px/1.3 "Instrument Sans",system-ui,sans-serif;padding:10px 14px;min
   <div class="wrap hero-row">
     <div>
       <h1>Portal do Vini e da Isadora</h1>
-      <p>Quem vai dar o quê, e quem pode ser liberado.</p>
+      <p>Quem vai dar o quê, e o que entra ou sai da lista.</p>
     </div>
-    <div class="acts">
-      <a class="btn btn-ghost" href="./">Ver a lista</a>
+    <div class="c-acts">
+      <a class="btn btn-ghost" href="./" target="_blank" rel="noopener">Ver a lista</a>
       <button class="btn btn-sun" type="button" id="sair" hidden>Sair</button>
     </div>
   </div>
@@ -90,73 +135,152 @@ input{font:16px/1.3 "Instrument Sans",system-ui,sans-serif;padding:10px 14px;min
     </section>
 
     <section id="v-negado" hidden>
-      <div class="box"><h2>Esse e-mail não tem acesso</h2><p id="negado-txt">Entre com o e-mail do Vini ou da Isadora.</p></div>
+      <div class="box"><h2>Esse e-mail não tem acesso</h2><p id="negado-txt">Entre com o e-mail do Vini.</p></div>
     </section>
 
     <section id="v-painel" hidden>
-      <div class="resumo"><b id="resumo"></b><button class="btn btn-ghost" type="button" id="atualizar">Atualizar</button></div>
+      <div class="topo">
+        <div><b id="resumo"></b><div class="stats" id="stats"></div></div>
+        <button class="btn btn-ghost" type="button" id="atualizar">Atualizar</button>
+      </div>
+      <div class="aviso" id="semear" hidden>
+        <p><strong>Pra editar a lista por aqui, copie os itens pro banco.</strong> É só uma vez: depois disso, tudo que vocês adicionarem, mudarem ou removerem aparece no site.</p>
+        <button class="btn btn-cobalt" type="button" id="btn-semear">Copiar itens pro banco</button>
+      </div>
       <div id="lista"></div>
     </section>
   </div>
 </main>
 
+<dialog class="dlg" id="editor" aria-labelledby="ed-titulo">
+  <form id="f-item" novalidate>
+    <div class="dlg-h"><h2 id="ed-titulo">Novo item</h2></div>
+    <div class="dlg-b">
+      <div class="duas">
+        <div><label for="ed-nome">Nome do item</label><input id="ed-nome" required maxlength="80" placeholder="Ex.: Liquidificador"></div>
+        <div><label for="ed-sala">Cômodo</label><select id="ed-sala"></select></div>
+      </div>
+      <div class="duas">
+        <div><label for="ed-sub">Subtítulo <span class="dica">(opcional)</span></label><input id="ed-sub" maxlength="80" placeholder="Ex.: 110 V, cor preta"></div>
+        <div style="align-self:end"><label class="check"><input type="checkbox" id="ed-ideia"> Marcar como "Ideia da galera"</label></div>
+      </div>
+      <div><label for="ed-dica">Dica pra quem vai dar <span class="dica">(opcional)</span></label><textarea id="ed-dica" maxlength="400" placeholder="Ex.: A gente prefere na cor inox."></textarea></div>
+      <fieldset><legend>Desenho</legend><div class="icos" id="ed-icos"></div></fieldset>
+      <div class="duas">
+        <div><label for="ed-min">Preço de (R$)</label><input id="ed-min" type="number" min="0" step="1" inputmode="numeric" placeholder="Automático"></div>
+        <div><label for="ed-max">Preço até (R$)</label><input id="ed-max" type="number" min="0" step="1" inputmode="numeric" placeholder="Automático"></div>
+      </div>
+      <p class="dica" style="margin-top:-8px">Deixe em branco pra usar o menor e o maior preço das opções.</p>
+      <fieldset>
+        <legend>Opções de compra</legend>
+        <div class="opcoes" id="ed-opcoes"></div>
+        <button class="lnk" type="button" id="ed-add-opc" style="margin-top:8px">+ Adicionar opção</button>
+        <p class="dica">Pra foto: no anúncio, clique com o botão direito na foto do produto e escolha "Copiar endereço da imagem". Sem foto, aparece o desenho do item.</p>
+      </fieldset>
+    </div>
+    <div class="dlg-f">
+      <p class="msg" id="ed-msg" role="status" aria-live="polite"></p>
+      <button class="btn btn-ghost" type="button" id="ed-cancelar">Cancelar</button>
+      <button class="btn btn-cobalt" type="submit">Salvar item</button>
+    </div>
+  </form>
+</dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="icones.js"></script>
 <script src="config.js"></script>
 <script src="itens.js"></script>
 <script>
 {
-const {ROOMS, ITEMS} = window.CASA;
+const {ROOMS, IMG} = window.CASA;
 const SUPA = window.SUPA || {};
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const brl = n => 'R$ ' + n.toLocaleString('pt-BR');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = n => 'R$ ' + Number(n).toLocaleString('pt-BR');
+const faixa = (a, b) => !b ? 'Sem preço' : a === b ? brl(a) : `${brl(a)} a ${Number(b).toLocaleString('pt-BR')}`;
 const quando = d => new Date(d).toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
+const ico = id => `<svg viewBox="0 0 160 160" aria-hidden="true"><use href="#${id}"/></svg>`;
+const ordemSala = id => ROOMS.findIndex(r => r.id === id);
 const views = ['v-config', 'v-login', 'v-negado', 'v-painel'];
 const ver = v => views.forEach(x => $(x).hidden = x !== v);
-const msg = (t, erro) => { $('msg').textContent = t || ''; $('msg').classList.toggle('erro', !!erro); };
+let msgT;
+const msg = (t, erro) => { $('msg').textContent = t || ''; $('msg').classList.toggle('erro', !!erro); clearTimeout(msgT); if (t && !erro) msgT = setTimeout(() => $('msg').textContent = '', 5000); };
+const LOJAS = [['mercadolivre', ''], ['mercadolibre', ''], ['amazon', 'Amazon'], ['magazineluiza', 'Magalu'], ['magalu', 'Magalu'], ['madeiramadeira', 'MadeiraMadeira'], ['shopee', 'Shopee'], ['casasbahia', 'Casas Bahia'], ['americanas', 'Americanas'], ['tokstok', 'Tok&Stok'], ['camicado', 'Camicado'], ['leroymerlin', 'Leroy Merlin'], ['mobly', 'Mobly'], ['westwing', 'Westwing'], ['submarino', 'Submarino'], ['fastshop', 'Fast Shop'], ['carrefour', 'Carrefour']];
+const lojaDe = url => {
+  let host = '';
+  try { host = new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
+  const k = LOJAS.find(([d]) => host.includes(d));
+  if (k) return k[1];
+  const base = host.split('.')[0];
+  return base.charAt(0).toUpperCase() + base.slice(1);
+};
+const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) || 'item';
 
 if (!SUPA.url || !SUPA.key || !window.supabase) { ver('v-config'); }
 else {
 const db = window.supabase.createClient(SUPA.url, SUPA.key, {auth: {flowType: 'implicit', persistSession: true, detectSessionInUrl: true}});
-let linhas = new Map();
-const editando = new Set();
-const confirmando = new Set();
+let itens = [];          // itens mostrados
+let doBanco = false;     // true quando os itens vêm da tabela (aí dá pra editar)
+let linhas = new Map();  // quem escolheu o quê
+const editandoNome = new Set();
+const confirmando = new Map();
 
 const desenhar = () => {
-  const n = ITEMS.filter(i => linhas.has(i.id)).length;
-  $('resumo').textContent = `${n} de ${ITEMS.length} itens já têm dono`;
-  const extras = [...linhas.keys()].filter(id => !ITEMS.some(i => i.id === id));
-  const linha = (id, nome, preco) => {
-    const e = linhas.get(id);
-    const acts = e ? `
-        <button class="btn btn-ghost" type="button" data-editar="${id}">Trocar nome</button>
-        <button class="btn ${confirmando.has(id) ? 'btn-claim' : 'btn-ghost'}" type="button" data-liberar="${id}">${confirmando.has(id) ? 'Confirmar: liberar' : 'Liberar'}</button>` : '';
-    const form = !e || editando.has(id) ? `
-      <form class="inline" data-marcar="${id}">
-        <input name="nome" required maxlength="60" placeholder="Nome de quem vai dar" aria-label="Nome de quem vai dar ${esc(nome)}" value="${e ? esc(e.nome) : ''}">
-        <button class="btn btn-cobalt" type="submit">${e ? 'Salvar' : 'Marcar'}</button>
-        ${e ? `<button class="btn btn-ghost" type="button" data-cancelar="${id}">Cancelar</button>` : ''}
-      </form>` : '';
-    return `<div class="row">
-      <div>
-        <h3>${esc(nome)}</h3>
-        ${preco ? `<div class="preco">${preco}</div>` : ''}
-        ${e ? `<div class="quem"><span class="st st-tem">Já tem dono</span> <b>${esc(e.nome)}</b> <small>· ${e.origem === 'admin' ? 'marcado por vocês' : 'pelo site'} em ${quando(e.criado_em)}</small></div>` : '<span class="st st-livre">Livre</span>'}
+  const n = itens.filter(i => linhas.has(i.id)).length;
+  $('resumo').textContent = `${n} de ${itens.length} itens já têm dono`;
+  $('stats').innerHTML = ROOMS.map(r => {
+    const l = itens.filter(i => i.room === r.id), t = l.filter(i => linhas.has(i.id)).length;
+    return `<a class="stat" href="#sala-${r.id}">${esc(r.name)} <strong>${t}/${l.length}</strong></a>`;
+  }).join('');
+  $('semear').hidden = doBanco;
+  const conf = (k, txt, txtSim) => confirmando.has(k) ? txtSim : txt;
+  const card = it => {
+    const e = linhas.get(it.id), opc = (it.picks || []).length;
+    const status = e ? `
+        <div class="quem"><span><span class="st st-tem">Já tem dono</span></span><b>${esc(e.nome)}</b><small>${e.origem === 'admin' ? 'Marcado por vocês' : 'Pelo site'} em ${quando(e.criado_em)}</small></div>` : '<span><span class="st st-livre">Livre</span></span>';
+    const acao = e && !editandoNome.has(it.id) ? `
+        <div class="c-acts">
+          <button class="btn btn-ghost" type="button" data-nome="${it.id}">Trocar nome</button>
+          <button class="btn ${confirmando.has('lib:' + it.id) ? 'btn-claim' : 'btn-ghost'}" type="button" data-liberar="${it.id}">${conf('lib:' + it.id, 'Liberar', 'Confirmar: liberar')}</button>
+        </div>` : `
+        <form class="c-form" data-marcar="${it.id}">
+          <input name="nome" required maxlength="60" placeholder="Nome de quem vai dar" aria-label="Nome de quem vai dar ${esc(it.name)}" value="${e ? esc(e.nome) : ''}">
+          <button class="btn btn-cobalt" type="submit">${e ? 'Salvar' : 'Marcar'}</button>
+          ${e ? `<button class="btn btn-ghost" type="button" data-cancelar="${it.id}">Cancelar</button>` : ''}
+        </form>`;
+    return `<article class="card${e ? ' tem' : ''}">
+      <div class="c-top">
+        <span class="ico">${ico(it.icon || 'i-presente')}</span>
+        <div><h3>${esc(it.name)}</h3><div class="c-sub">${faixa(it.min, it.max)} · ${opc} ${opc === 1 ? 'opção' : 'opções'}</div></div>
       </div>
-      <div class="acts">${acts}</div>
-      ${form}
-    </div>`;
+      ${status}
+      ${acao}
+      ${doBanco ? `<div class="c-foot">
+        <button class="lnk" type="button" data-editar="${it.id}">Editar item</button>
+        <button class="lnk perigo" type="button" data-remover="${it.id}">${conf('rem:' + it.id, 'Remover da lista', 'Toque de novo pra remover')}</button>
+      </div>` : ''}
+    </article>`;
   };
-  $('lista').innerHTML = ROOMS.map(r => `
-    <section class="room"><h2>${esc(r.name)}</h2>
-      ${ITEMS.filter(i => i.room === r.id).map(i => linha(i.id, i.name, i.min === i.max ? brl(i.min) : `${brl(i.min)} a ${i.max.toLocaleString('pt-BR')}`)).join('')}
-    </section>`).join('') + (extras.length ? `<section class="room"><h2>Fora da lista</h2>${extras.map(id => linha(id, id, '')).join('')}</section>` : '');
+  $('lista').innerHTML = ROOMS.map(r => {
+    const l = itens.filter(i => i.room === r.id), t = l.filter(i => linhas.has(i.id)).length;
+    return `<section class="sala" id="sala-${r.id}">
+      <div class="sala-h"><div><h2>${esc(r.name)}</h2><p>${l.length} ${l.length === 1 ? 'item' : 'itens'} · ${t} com dono</p></div></div>
+      <div class="cards">${l.map(card).join('')}${doBanco ? `<button class="novo" type="button" data-novo="${r.id}"><span aria-hidden="true">+</span>Adicionar item ${r.art === 'a' ? 'na' : r.art === 'o' ? 'no' : 'nos'} ${esc(r.name.toLowerCase())}</button>` : ''}</div>
+    </section>`;
+  }).join('');
+  const fora = [...linhas.keys()].filter(id => !itens.some(i => i.id === id));
+  if (fora.length) $('lista').insertAdjacentHTML('beforeend', `<section class="sala"><div class="sala-h"><div><h2>Fora da lista</h2><p>Reservas de itens que não estão mais na lista.</p></div></div><div class="cards">${fora.map(id => card({id, name: id, min: 0, max: 0, picks: []})).join('')}</div></section>`);
 };
 
 const carregar = async () => {
-  const {data, error} = await db.from('escolhas').select('item_id,nome,origem,criado_em');
-  if (error) { msg('Não consegui carregar. Tenta atualizar.', true); return; }
-  linhas = new Map(data.map(d => [d.item_id, d]));
+  const [a, b] = await Promise.all([db.from('itens').select('*'), db.from('escolhas').select('item_id,nome,origem,criado_em')]);
+  if (b.error) { msg('Não consegui carregar as reservas. Tenta atualizar.', true); return; }
+  linhas = new Map(b.data.map(d => [d.item_id, d]));
+  doBanco = !a.error && a.data && a.data.length > 0;
+  itens = (doBanco ? a.data : window.CASA.ITEMS.map((i, k) => ({...i, ordem: k * 10})))
+    .filter(i => ordemSala(i.room) >= 0)
+    .sort((x, y) => ordemSala(x.room) - ordemSala(y.room) || x.ordem - y.ordem);
+  if (a.error && !$('semear').dataset.avisado) { $('semear').dataset.avisado = 1; }
   desenhar();
 };
 
@@ -164,11 +288,10 @@ const entrar = async session => {
   $('sair').hidden = !session;
   if (!session) { ver('v-login'); return; }
   const {data: ok, error} = await db.rpc('eh_admin');
-  if (error || !ok) { $('negado-txt').textContent = `${session.user.email} não está na lista de acesso. Entre com o e-mail do Vini ou da Isadora.`; ver('v-negado'); return; }
+  if (error || !ok) { $('negado-txt').textContent = `${session.user.email} não está na lista de acesso.`; ver('v-negado'); return; }
   ver('v-painel');
   await carregar();
 };
-
 db.auth.onAuthStateChange((_ev, session) => { setTimeout(() => entrar(session), 0); });
 
 $('f-login').addEventListener('submit', async e => {
@@ -180,10 +303,20 @@ $('f-login').addEventListener('submit', async e => {
   if (error) msg(/rate|limit/i.test(error.message) ? 'Muitos pedidos de link seguidos. Espera alguns minutos e tenta de novo.' : 'Não consegui mandar o link. Confere o e-mail e tenta de novo.', true);
   else msg(`Link enviado pra ${email}. Abre o e-mail neste aparelho e toca no link.`);
 });
-
 $('sair').addEventListener('click', async () => { await db.auth.signOut(); msg(''); });
-$('atualizar').addEventListener('click', async () => { msg(''); await carregar(); msg('Lista atualizada.'); });
+$('atualizar').addEventListener('click', async () => { await carregar(); msg('Lista atualizada.'); });
 
+$('btn-semear').addEventListener('click', async e => {
+  e.target.disabled = true; e.target.textContent = 'Copiando...';
+  const linhasItens = window.CASA.ITEMS.map((i, k) => ({id: i.id, room: i.room, ordem: k * 10, icon: i.icon, name: i.name, sub: i.sub || null, idea: !!i.idea, min: i.min, max: i.max, tip: i.tip || null, picks: i.picks}));
+  const {error} = await db.from('itens').insert(linhasItens);
+  e.target.disabled = false; e.target.textContent = 'Copiar itens pro banco';
+  if (error) { msg(/relation|does not exist|schema cache/i.test(error.message || '') ? 'A tabela de itens ainda não existe. Rode o supabase-itens.sql no Supabase.' : 'Não consegui copiar os itens.', true); return; }
+  msg('Pronto! Agora dá pra editar a lista por aqui.');
+  await carregar();
+});
+
+// Marcar, trocar nome e liberar
 $('lista').addEventListener('submit', async e => {
   const f = e.target.closest('[data-marcar]');
   if (!f) return;
@@ -194,30 +327,128 @@ $('lista').addEventListener('submit', async e => {
   const {error} = linhas.has(id)
     ? await db.from('escolhas').update({nome}).eq('item_id', id)
     : await db.from('escolhas').insert({item_id: id, nome, origem: 'admin'});
-  editando.delete(id);
+  editandoNome.delete(id);
   if (error) msg(error.code === '23505' ? 'Alguém acabou de escolher esse pelo site. Atualizei a lista.' : 'Não consegui salvar.', true);
   else msg(`Salvo: ${nome}.`);
   await carregar();
 });
 
+const pedirConfirmacao = k => { confirmando.set(k, setTimeout(() => { confirmando.delete(k); desenhar(); }, 5000)); desenhar(); };
+const confirmado = k => { if (!confirmando.has(k)) return false; clearTimeout(confirmando.get(k)); confirmando.delete(k); return true; };
+
 $('lista').addEventListener('click', async e => {
-  const ed = e.target.closest('[data-editar]');
-  if (ed) { editando.add(ed.dataset.editar); desenhar(); document.querySelector(`[data-marcar="${ed.dataset.editar}"] input`)?.focus(); return; }
-  const ca = e.target.closest('[data-cancelar]');
-  if (ca) { editando.delete(ca.dataset.cancelar); desenhar(); return; }
-  const lb = e.target.closest('[data-liberar]');
-  if (lb) {
-    const id = lb.dataset.liberar;
-    if (!confirmando.has(id)) { confirmando.add(id); desenhar(); setTimeout(() => { if (confirmando.delete(id)) desenhar(); }, 5000); return; }
-    confirmando.delete(id);
-    lb.disabled = true;
-    const {error} = await db.from('escolhas').delete().eq('item_id', id);
+  const t = e.target.closest('button');
+  if (!t) return;
+  const d = t.dataset;
+  if (d.nome) { editandoNome.add(d.nome); desenhar(); document.querySelector(`[data-marcar="${d.nome}"] input`)?.focus(); return; }
+  if (d.cancelar) { editandoNome.delete(d.cancelar); desenhar(); return; }
+  if (d.liberar) {
+    if (!confirmado('lib:' + d.liberar)) { pedirConfirmacao('lib:' + d.liberar); return; }
+    t.disabled = true;
+    const {error} = await db.from('escolhas').delete().eq('item_id', d.liberar);
     msg(error ? 'Não consegui liberar.' : 'Liberado. O item voltou a ficar livre na lista.', !!error);
-    await carregar();
+    await carregar(); return;
   }
+  if (d.remover) {
+    if (!confirmado('rem:' + d.remover)) { pedirConfirmacao('rem:' + d.remover); return; }
+    t.disabled = true;
+    const nome = itens.find(i => i.id === d.remover)?.name || d.remover;
+    await db.from('escolhas').delete().eq('item_id', d.remover);
+    const {error} = await db.from('itens').delete().eq('id', d.remover);
+    msg(error ? 'Não consegui remover.' : `${nome} saiu da lista.`, !!error);
+    await carregar(); return;
+  }
+  if (d.editar) { abrirEditor(itens.find(i => i.id === d.editar)); return; }
+  if (d.novo) { abrirEditor(null, d.novo); return; }
 });
 
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !$('v-painel').hidden) carregar(); });
+// Editor de item
+const ed = $('editor');
+let editando = null;
+$('ed-sala').innerHTML = ROOMS.map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join('');
+$('ed-icos').innerHTML = (window.ICONES || ['i-presente']).map(id => `<label class="ico-opt" title="${id.slice(2)}"><input type="radio" name="ed-ico" value="${id}"><span class="ico">${ico(id)}</span></label>`).join('');
+const opcHtml = (pk = {}, n) => `
+  <div class="opc">
+    <div class="opc-h"><b>Opção ${n}</b><button class="lnk perigo" type="button" data-tirar-opc>Tirar</button></div>
+    <div class="tres">
+      <div><label>Nome da opção</label><input name="l" maxlength="100" value="${esc(pk.l)}" placeholder="Ex.: Philco PLQ1400, 3 velocidades"></div>
+      <div><label>Preço (R$)</label><input name="p" type="number" min="0" step="1" inputmode="numeric" value="${esc(pk.p)}"></div>
+      <div><label>Loja <span class="dica">(opcional)</span></label><input name="loja" maxlength="40" value="${esc(pk.loja)}" placeholder="Automático"></div>
+    </div>
+    <div class="duas">
+      <div><label>Link do anúncio</label><input name="ml" type="url" value="${esc(pk.ml)}" placeholder="https://..."></div>
+      <div><label>Link da foto <span class="dica">(opcional)</span></label><input name="foto" type="url" value="${esc(pk.src || (pk.img ? IMG + pk.img : ''))}" placeholder="https://..."></div>
+    </div>
+    <input type="hidden" name="q" value="${esc(pk.q)}">
+  </div>`;
+const renumerar = () => $('ed-opcoes').querySelectorAll('.opc-h b').forEach((b, i) => b.textContent = `Opção ${i + 1}`);
+const abrirEditor = (it, sala) => {
+  editando = it;
+  $('ed-titulo').textContent = it ? `Editar: ${it.name}` : 'Novo item';
+  $('ed-nome').value = it?.name || '';
+  $('ed-sala').value = it?.room || sala || ROOMS[0].id;
+  $('ed-sub').value = it?.sub || '';
+  $('ed-ideia').checked = !!it?.idea;
+  $('ed-dica').value = it?.tip || '';
+  $('ed-min').value = it ? it.min : '';
+  $('ed-max').value = it ? it.max : '';
+  const icone = it?.icon || 'i-presente';
+  (ed.querySelector(`input[name=ed-ico][value="${icone}"]`) || ed.querySelector('input[name=ed-ico]')).checked = true;
+  const picks = it?.picks?.length ? it.picks : [{}];
+  $('ed-opcoes').innerHTML = picks.map((p, i) => opcHtml(p, i + 1)).join('');
+  $('ed-msg').textContent = '';
+  ed.showModal();
+  $('ed-nome').focus();
+};
+$('ed-add-opc').addEventListener('click', () => { $('ed-opcoes').insertAdjacentHTML('beforeend', opcHtml({}, 0)); renumerar(); $('ed-opcoes').lastElementChild.querySelector('input').focus(); });
+$('ed-opcoes').addEventListener('click', e => { if (e.target.closest('[data-tirar-opc]')) { e.target.closest('.opc').remove(); renumerar(); } });
+$('ed-cancelar').addEventListener('click', () => ed.close());
+
+$('f-item').addEventListener('submit', async e => {
+  e.preventDefault();
+  const erro = t => { $('ed-msg').textContent = t; $('ed-msg').classList.add('erro'); };
+  const name = $('ed-nome').value.trim();
+  if (!name) { erro('Dê um nome pro item.'); $('ed-nome').focus(); return; }
+  const picks = [];
+  for (const o of $('ed-opcoes').querySelectorAll('.opc')) {
+    const v = k => o.querySelector(`[name=${k}]`).value.trim();
+    if (!v('l') && !v('ml') && !v('p')) continue;
+    if (!v('l')) { erro('Toda opção precisa de um nome.'); return; }
+    if (!/^https?:\/\//.test(v('ml'))) { erro(`Coloque o link do anúncio da opção "${v('l')}".`); return; }
+    if (v('p') === '' || isNaN(+v('p'))) { erro(`Coloque o preço da opção "${v('l')}".`); return; }
+    const foto = v('foto'), loja = v('loja') || lojaDe(v('ml'));
+    const pk = {l: v('l'), q: v('q') || v('l'), p: Math.round(+v('p')), ml: v('ml')};
+    if (foto) pk.src = foto;
+    if (loja) pk.loja = loja;
+    picks.push(pk);
+  }
+  if (!picks.length) { erro('Coloque pelo menos uma opção de compra.'); return; }
+  const precos = picks.map(p => p.p);
+  const min = $('ed-min').value === '' ? Math.min(...precos) : Math.round(+$('ed-min').value);
+  const max = $('ed-max').value === '' ? Math.max(...precos) : Math.round(+$('ed-max').value);
+  const room = $('ed-sala').value;
+  const dados = {room, name, sub: $('ed-sub').value.trim() || null, idea: $('ed-ideia').checked, tip: $('ed-dica').value.trim() || null,
+    icon: ed.querySelector('input[name=ed-ico]:checked')?.value || 'i-presente', min: Math.min(min, max), max: Math.max(min, max), picks};
+  const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true;
+  let error;
+  if (editando) {
+    if (room !== editando.room) dados.ordem = Math.max(0, ...itens.filter(i => i.room === room).map(i => i.ordem)) + 10;
+    ({error} = await db.from('itens').update(dados).eq('id', editando.id));
+  } else {
+    let id = slug(name), k = 2;
+    while (itens.some(i => i.id === id) || linhas.has(id)) id = `${slug(name).slice(0, 26)}-${k++}`;
+    dados.id = id;
+    dados.ordem = Math.max(0, ...itens.filter(i => i.room === room).map(i => i.ordem)) + 10;
+    ({error} = await db.from('itens').insert(dados));
+  }
+  btn.disabled = false;
+  if (error) { erro('Não consegui salvar. Tenta de novo.'); return; }
+  ed.close();
+  msg(editando ? `${name} atualizado.` : `${name} entrou na lista.`);
+  await carregar();
+});
+
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !$('v-painel').hidden && !ed.open) carregar(); });
 }
 }
 </script>
